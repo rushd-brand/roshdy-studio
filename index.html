@@ -816,7 +816,7 @@ window.__loadB=loadB;applyImgs();
 if('IntersectionObserver' in window){var wo=new IntersectionObserver(function(e){if(e[0].isIntersecting){loadB();wo.disconnect()}},{rootMargin:'1400px'});wo.observe($('#works'))}
 window.addEventListener('load',function(){setTimeout(loadB,4000)});
 /* loader + ready */
-function go(){$('#ld').classList.add('off');document.body.classList.add('ready');document.documentElement.classList.add('ready')}
+function go(){$('#ld').classList.add('off');setTimeout(function(){$('#ld').style.display='none'},1500);document.body.classList.add('ready');document.documentElement.classList.add('ready')}
 var fr=0;function tryGo(){if(fr)return;fr=1;go()}
 var fp=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
 var T0=Date.now();Promise.race([fp,new Promise(function(r){setTimeout(r,1100)})]).then(function(){setTimeout(tryGo,Math.max(250,2350-(Date.now()-T0)))});setTimeout(tryGo,3200);
