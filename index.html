@@ -495,7 +495,58 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 .pk .tag,.tr .tag{animation:tg 3s ease-in-out infinite}
 @keyframes tg{50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#ld *{animation-duration:.01s!important}.lg::after,.fab::before,.fab::after{display:none}}
-.wk{translate:0 calc(var(--sk,0)*-3px);transition:translate .25s linear,transform .5s var(--ease),opacity .45s,box-shadow .5s}</style>
+.wk{translate:0 calc(var(--sk,0)*-3px);transition:translate .25s linear,transform .5s var(--ease),opacity .45s,box-shadow .5s}
+/* V8 pages */
+.js .view{display:none}.js .view.act{display:block;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0}to{opacity:1}}
+.view{min-height:100vh;position:relative}
+.ph{position:relative;padding:150px 0 64px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% -10%,var(--a1),transparent 58%),radial-gradient(90% 120% at 0 110%,var(--a2),transparent 58%);border-bottom:1px solid var(--line)}
+.ph::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);animation:gdr 14s linear infinite}
+@keyframes gdr{to{background-position:0 56px,56px 0}}
+.phb{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.phb .bn{position:absolute;inset-inline-start:1%;bottom:-.2em;font:900 clamp(180px,30vw,420px)/1 Inter,sans-serif;font-style:normal;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.1);direction:ltr;animation:bnd 9s ease-in-out infinite}
+@keyframes bnd{50%{transform:translate(18px,-14px)}}
+.phb i{position:absolute;border:1.5px solid color-mix(in srgb,var(--ac) 50%,transparent);border-radius:50%}
+.phb .s1{width:340px;height:340px;top:-120px;inset-inline-end:8%;animation:spn 26s linear infinite;border-style:dashed}
+.phb .s2{width:120px;height:120px;top:42%;inset-inline-end:34%;border-radius:28%;animation:spn 18s linear infinite reverse}
+.phb .s3{width:16px;height:16px;top:26%;inset-inline-end:22%;background:var(--ac);border:0;animation:fz 4s ease-in-out infinite}
+.phb .s4{width:60px;height:60px;bottom:18%;inset-inline-end:12%;border-radius:18%;animation:fz 6s ease-in-out -2s infinite}
+@keyframes spn{to{transform:rotate(360deg)}}@keyframes fz{50%{transform:translateY(-22px) rotate(20deg)}}
+.crumb{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);font-weight:700}.crumb a{color:var(--ac)}.crumb a:hover{text-decoration:underline}
+.view .eyebrow{color:var(--ac)}
+.pt{font-size:clamp(54px,11vw,150px);line-height:1.05;font-weight:900;margin-top:6px}
+.pw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}.pw>span{display:inline-block;transform:translateY(110%) rotate(4deg)}
+.view.act .pw>span{animation:pwi 1s calc(.25s + var(--i)*.12s) cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes pwi{to{transform:none}}
+.ps{max-width:620px;font-size:clamp(16px,1.6vw,20px);color:#c4cbf0;margin-top:14px;opacity:0}.view.act .ps{animation:fup .8s .6s var(--ease) forwards}
+.pcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pc{padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:15px;opacity:0;display:inline-flex;gap:8px}
+.pc b{color:var(--ac);font-weight:900}
+.view.act .pc{animation:fup .7s calc(.8s + var(--k,0)*.1s) var(--ease) forwards}.pc:nth-child(2){--k:1}.pc:nth-child(3){--k:2}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.view.act .crumb,.view.act .ph .eyebrow{animation:fup .6s .1s var(--ease) both}
+.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.xc{position:relative;display:flex;flex-direction:column;gap:8px;min-height:250px;padding:26px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.xc:nth-child(1){grid-column:span 2}
+.xc em{position:absolute;inset-inline-start:18px;top:4px;font:900 90px/1 Inter,sans-serif;font-style:normal;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 45%,transparent);direction:ltr;transition:.5s var(--ease)}
+.xc .xe{margin-top:auto;font:700 11px/1 Inter,sans-serif;letter-spacing:.22em;color:var(--c);direction:ltr;text-align:right}
+.xc h3{font-size:clamp(26px,3vw,40px);line-height:1.2}.xc p{color:var(--mut);font-size:15px;max-width:340px}
+.xc i{position:absolute;inset-inline-end:22px;top:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.08);transition:.45s var(--ease)}
+.xc:hover{box-shadow:inset 0 0 0 1.5px var(--c),0 30px 60px -30px var(--c)}.xc:hover i{background:var(--c);color:#06102e;transform:translateX(-6px) rotate(-8deg)}.xc:hover em{transform:translateY(8px) scale(1.06);-webkit-text-stroke-color:var(--c)}
+.nx{display:block;position:relative;overflow:hidden;margin-top:60px;padding:60px 0;border-top:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(255,255,255,.03))}
+.nx .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nx .nxl{font:700 12px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--mut);position:absolute;top:22px}
+.nx b{font-size:clamp(38px,8vw,110px);line-height:1.1;font-weight:900;transition:transform .6s var(--ease),color .4s}
+.nx i{font-style:normal;font-size:clamp(34px,6vw,80px);color:var(--ac);transition:transform .6s var(--ease)}
+.nx::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--a1),var(--a2));opacity:0;transform:translateX(30%);transition:opacity .6s,transform .8s var(--ease)}
+.nx:hover::before{opacity:1;transform:none}.nx:hover b{transform:translateX(-14px)}.nx:hover i{transform:translateX(-26px)}
+.nx .wrap{position:relative}
+nav .nl a{position:relative}
+.view>section:first-of-type{padding-top:50px}
+.v-home>.hero:first-child{margin-top:0}
+@media(max-width:900px){.xg{grid-template-columns:1fr}.xc:nth-child(1){grid-column:auto}.xc{min-height:200px}.ph{padding:120px 0 44px}.phb .s1{width:220px;height:220px}}
+@media(prefers-reduced-motion:reduce){.pw>span,.ps,.pc{transform:none!important;opacity:1!important;animation:none!important}}
+.wrap>.rv:first-child>h2::before,.wrap>.rv>h2::before{display:none!important}.ph{padding:140px 0 56px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"رشدي استوديو","description":"هوية وتصميمات ومحتوى وإعلانات للمدرسين","url":"https://rushd-brand.github.io/roshdy-studio/","telephone":"+201101090427","areaServed":"EG","priceRange":"200 - 5000 EGP","sameAs":["https://www.instagram.com/roshdy.studio/","https://www.facebook.com/profile.php?id=61597173983519"]}</script>
 </head>
 <body>
@@ -503,12 +554,12 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 <div id="bar"></div><div class="cv" id="cv"><i></i></div><div class="wipe" id="wipe"></div>
 <nav id="nv"><div class="wrap nb">
 <a class="lg" href="#top"><img data-logo alt="">رشدي استوديو</a>
-<div class="nl" id="nl"><a href="#order">اطلب</a><a href="#works">شغلنا</a><a href="#services">الخدمات</a><a href="#pricing">الباقات</a><a href="#vs">ليه إحنا</a><a href="#about">عن الاستوديو</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></div>
-<a class="btn" href="#order">اطلب دلوقتي</a>
+<div class="nl" id="nl"><a href="#/home" data-v="home">الرئيسية</a><a href="#/works" data-v="works">شغلنا</a><a href="#/services" data-v="services">الخدمات</a><a href="#/pricing" data-v="pricing">الأسعار والباقات</a><a href="#/about" data-v="about">عن الاستوديو</a><a href="#/order" data-v="order">اطلب</a></div>
+<a class="btn" href="#/order">اطلب دلوقتي</a>
 <button class="mb" id="mb" aria-label="القائمة"><i></i></button>
 </div></nav>
 
-<header class="hero" id="top">
+<main class="view v-home act" id="v-home" style="--a1:rgba(36,79,255,.5);--a2:rgba(0,194,255,.25);--ac:#4d7bff"><header class="hero" id="top">
 <div class="grid-bg"></div><div class="orb o1" data-p="0.04"></div><div class="orb o2" data-p="-0.05"></div><div class="orb o3" data-p="0.03"></div>
 <div class="wrap hg">
 <div>
@@ -534,20 +585,7 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 
 
 <div class="ts"><div class="wrap tsg"><div><b data-n="200" data-s=" ج">0</b><span>سعر التصميم الواحد</span></div><div><b data-n="15" data-s="+">0</b><span>تصميم في معرض أعمالنا</span></div><div><b>1</b><span>تعديل على كل تصميم</span></div><div><b>✓</b><span>اعتماد منك قبل النشر</span></div></div></div>
-<section id="order" style="padding-top:70px"><div class="wrap">
-<div class="qo rv zi">
-<div class="qh"><span class="eyebrow">ORDER IN 30 SECONDS</span><h2>اطلب من هنا <span class="grad">ومن غير لف</span></h2><p class="lead">اختار اللي عايزه، السعر بيظهر قدامك، وبتدوس زرار واحد وطلبك يوصلنا على واتساب جاهز.</p></div>
-<div class="qb2">
-<div class="qs"><b>1</b><span>اختار الخدمة</span>
-<div class="qc" id="qk"><button class="on" data-k="d">تصميمات سوشيال</button><button data-k="c">أغلفة كتب</button><button data-k="m">باقة شهرية</button><button data-k="i">هوية كاملة</button></div></div>
-<div class="qs"><b>2</b><span>اختار الكمية أو الباقة</span><div class="qc" id="qq"></div></div>
-<div class="qr"><div><small>طلبك</small><strong id="qn">-</strong><em id="qi"></em></div><div class="qp"><b id="qpv">0</b><span>جنيه</span><i id="qpp"></i></div>
-<a class="btn big" id="qa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب ←</a></div>
-</div>
-<div class="qf"><span>✓ مفيش دفع قبل ما تتفق على التفاصيل</span><span>✓ بتعتمد كل تصميم قبل النشر</span><span>✓ رد سريع على واتساب</span></div>
-</div></div></section>
-
-<section id="how" style="padding:10px 0 20px"><div class="wrap"><div class="hw rv">
+<section id="explore" style="padding:70px 0 30px"><div class="wrap"><div class="rv"><span class="eyebrow">EXPLORE</span><h2>اختار <span class="grad">الصفحة اللي تهمك</span></h2></div><div class="xg"><a class="xc" href="#/works" data-tilt data-spot style="--c:#ff7ab0"><em>01</em><span class="xe">PORTFOLIO</span><h3>شغلنا</h3><p>نماذج من أعمالنا بمقاس البوست الحقيقي</p><i>←</i></a><a class="xc" href="#/services" data-tilt data-spot style="--c:#00c2ff"><em>02</em><span class="xe">SERVICES</span><h3>الخدمات</h3><p>تصميم ومحتوى وإعلانات وهوية</p><i>←</i></a><a class="xc" href="#/pricing" data-tilt data-spot style="--c:#2cff9a"><em>03</em><span class="xe">PRICING</span><h3>الأسعار والباقات</h3><p>التصميم بـ 200 ج، وعروض الكمية</p><i>←</i></a><a class="xc" href="#/about" data-tilt data-spot style="--c:#ffb04d"><em>04</em><span class="xe">ABOUT</span><h3>عن الاستوديو</h3><p>ليه رشدي استوديو، وطريقة الشغل</p><i>←</i></a><a class="xc" href="#/order" data-tilt data-spot style="--c:#25d366"><em>05</em><span class="xe">ORDER</span><h3>اطلب</h3><p>اطلب في 30 ثانية على واتساب</p><i>←</i></a></div></div></section><section id="how" style="padding:10px 0 20px"><div class="wrap"><div class="hw rv">
 <div class="hs"><i>1</i><div><b>اختار</b><span>الخدمة والكمية من صندوق الطلب</span></div></div>
 <div class="hs"><i>2</i><div><b>ابعت على واتساب</b><span>رسالة جاهزة بطلبك وسعره</span></div></div>
 <div class="hs"><i>3</i><div><b>اتفق واعتمد</b><span>نحدد التفاصيل، وإنت تعتمد قبل النشر</span></div></div>
@@ -555,30 +593,35 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 </div></div></section>
 
 
-<section id="works" style="background:linear-gradient(180deg,transparent,rgba(10,20,80,.5),transparent)"><div class="wrap">
+<section style="padding:20px 0 0"><div class="wrap"><div class="cb rv zi"><div><h2>جاهز تبدأ؟ طلبك على بعد ضغطة</h2><p>اطلب تصميم أو باقة دلوقتي، ولو محتار كلمنا ونرشّحلك الأنسب.</p></div><div class="cta"><a class="btn wh big" href="#order">اطلب دلوقتي</a><a class="btn gh big" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">واتساب</a></div></div></div></section>
+
+<a class="nx" href="#/works" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>شغلنا</b><i>←</i></div></a></main>
+<main class="view v-works" id="v-works" style="--a1:rgba(122,77,255,.55);--a2:rgba(255,77,141,.28);--ac:#ff7ab0"><div class="ph"><div class="phb" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em class="bn">01</em></div><div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><b>شغلنا</b></div><div class="eyebrow" style="margin-top:14px">PORTFOLIO</div><div class="pt" role="heading" aria-level="1"><span class="pw"><span style="--i:0">شغلنا</span></span> </div><p class="ps">نماذج من أعمال الاستوديو. اضغط على أي تصميم تكبره.</p><div class="pcs"><span class="pc"><b>15+</b>تصميم في المعرض</span><span class="pc">1080×1350 مقاس البوست</span></div></div></div><section id="works" style="background:linear-gradient(180deg,transparent,rgba(10,20,80,.5),transparent)"><div class="wrap">
 <div class="rv"><span class="eyebrow">PORTFOLIO</span><h2>شغل <span class="grad">يتشاف</span> من أول نظرة</h2><p class="lead">بوستات حملات بمقاس 1080×1350. اضغط على أي تصميم للتكبير.</p></div>
 <div class="fl rv" id="fl"><button class="fb on" data-f="all">الكل</button><button class="fb" data-f="حملات">حملات</button><button class="fb" data-f="حجز">حجز</button><button class="fb" data-f="مراجعات">مراجعات</button><button class="fb" data-f="تكريم">تكريم</button><button class="fb" data-f="بورتريه">بورتريه وأغلفة</button></div>
 <div class="wgr" id="wgr"><button class="wk" style="--ar:520/650" data-c="حملات" data-i="0" aria-label="تكبير: خلّي بالك من الوقت"><img data-w="1" width="520" height="650" decoding="async" alt="خلّي بالك من الوقت"><span>خلّي بالك من الوقت</span></button><button class="wk" style="--ar:520/650" data-c="حملات" data-i="1" aria-label="تكبير: قيّم الأسبوع"><img data-w="2" width="520" height="650" decoding="async" alt="قيّم الأسبوع"><span>قيّم الأسبوع</span></button><button class="wk" style="--ar:520/650" data-c="حملات" data-i="2" aria-label="تكبير: الساعة رجعت"><img data-w="3" width="520" height="650" decoding="async" alt="الساعة رجعت"><span>الساعة رجعت</span></button><button class="wk" style="--ar:520/650" data-c="مراجعات" data-i="3" aria-label="تكبير: جاهز لمراجعة الإنجليزي؟"><img data-w="4" width="520" height="650" decoding="async" alt="جاهز لمراجعة الإنجليزي؟"><span>جاهز لمراجعة الإنجليزي؟</span></button><button class="wk" style="--ar:520/650" data-c="حملات" data-i="4" aria-label="تكبير: تحدي الناجح"><img data-w="5" width="520" height="650" decoding="async" alt="تحدي الناجح"><span>تحدي الناجح</span></button><button class="wk" style="--ar:520/650" data-c="حجز" data-i="5" aria-label="تكبير: حجز الكيمياء"><img data-w="6" width="520" height="650" decoding="async" alt="حجز الكيمياء"><span>حجز الكيمياء</span></button><button class="wk" style="--ar:520/650" data-c="مراجعات" data-i="6" aria-label="تكبير: المراجعة النهائية"><img data-w="7" width="520" height="650" decoding="async" alt="المراجعة النهائية"><span>المراجعة النهائية</span></button><button class="wk" style="--ar:520/650" data-c="حجز" data-i="7" aria-label="تكبير: حجز الفيزياء"><img data-w="8" width="520" height="650" decoding="async" alt="حجز الفيزياء"><span>حجز الفيزياء</span></button><button class="wk" style="--ar:520/650" data-c="تكريم" data-i="8" aria-label="تكبير: لوحة الطالب المتفوق"><img data-w="9" width="520" height="650" decoding="async" alt="لوحة الطالب المتفوق"><span>لوحة الطالب المتفوق</span></button><button class="wk" style="--ar:520/650" data-c="تكريم" data-i="9" aria-label="تكبير: تكريم الأوائل"><img data-w="10" width="520" height="650" decoding="async" alt="تكريم الأوائل"><span>تكريم الأوائل</span></button><button class="wk" style="--ar:520/650" data-c="حجز" data-i="10" aria-label="تكبير: حجز الكيمياء، نسخة تانية"><img data-w="11" width="520" height="650" decoding="async" alt="حجز الكيمياء، نسخة تانية"><span>حجز الكيمياء، نسخة تانية</span></button><button class="wk" style="--ar:520/520" data-c="بورتريه" data-i="11" aria-label="تكبير: بورتريه مع أينشتاين"><img data-w="12" width="520" height="520" decoding="async" alt="بورتريه مع أينشتاين"><span>بورتريه مع أينشتاين</span></button><button class="wk" style="--ar:520/520" data-c="بورتريه" data-i="12" aria-label="تكبير: مستر محمود الخواجة"><img data-w="13" width="520" height="520" decoding="async" alt="مستر محمود الخواجة"><span>مستر محمود الخواجة</span></button><button class="wk" style="--ar:520/287" data-c="بورتريه" data-i="13" aria-label="تكبير: المراجعة النهائية، غلاف عريض"><img data-w="14" width="520" height="287" decoding="async" alt="المراجعة النهائية، غلاف عريض"><span>المراجعة النهائية، غلاف عريض</span></button><button class="wk" style="--ar:520/520" data-c="بورتريه" data-i="14" aria-label="تكبير: بورتريه، خلفية منقوشة"><img data-w="15" width="520" height="520" decoding="async" alt="بورتريه، خلفية منقوشة"><span>بورتريه، خلفية منقوشة</span></button></div>
 <div class="wcta rv"><p>عجبك أسلوب معين؟ ابعتلنا رقم التصميم أو صورته وهنشتغل على نفس الاتجاه لصفحتك.</p><a class="btn wa big" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%AC%D8%A8%D9%86%D9%8A%20%D8%A3%D8%B3%D9%84%D9%88%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D8%A7%D8%AA%D8%AC%D8%A7%D9%87%20%D9%84%D8%B5%D9%81%D8%AD%D8%AA%D9%8A" target="_blank" rel="noopener">عايز تصميم بنفس الأسلوب</a><a class="btn big" href="#order">اطلب من صندوق الطلب</a></div>
 </div></section>
 
-<section id="who"><div class="wrap">
-<div class="rv" style="text-align:center"><span class="eyebrow">FOR YOU</span><h2>إنت فين دلوقتي؟ <span class="grad">ابدأ من الأنسب ليك</span></h2><p class="lead" style="margin-inline:auto">اختار اللي يشبه وضعك، ودوس على الزرار وهنبدأ بنفس الاتجاه.</p></div>
-<div class="wo">
-<a class="wf rv" data-spot style="--d:0" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%281%2C350%20%D8%AC%29" target="_blank" rel="noopener"><em>أول مرة</em><h3>لسه ببدأ ومعنديش هوية</h3><p>باقة المدرس الجديد: هوية كاملة و6 تصميمات.</p><b>1,350 ج<i>اطلبها ←</i></b></a>
-<a class="wf rv" data-spot style="--d:1" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9%20%282%2C200%20%D8%AC%29" target="_blank" rel="noopener"><em>انتظام</em><h3>عندي صفحة وعايز أنزل بانتظام</h3><p>باقة النمو: 15 تصميم + كابشن + تقويم محتوى.</p><b>2,200 ج / شهر<i>اطلبها ←</i></b></a>
-<a class="wf rv" data-spot style="--d:2" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%2010%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%20%281%2C600%20%D8%AC%29" target="_blank" rel="noopener"><em>موسم</em><h3>موسم حجز أو مراجعات ومحتاج كمية</h3><p>10 تصميمات بسعر 160 ج للتصميم.</p><b>1,600 ج<i>اطلبها ←</i></b></a>
-<a class="wf rv" data-spot style="--d:3" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A3%D9%88%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%28350%20%D8%AC%29" target="_blank" rel="noopener"><em>كتاب</em><h3>عندي كتاب أو مذكرة محتاجة غلاف</h3><p>غلاف جاهز للطباعة والنشر الإلكتروني.</p><b>350 ج<i>اطلبه ←</i></b></a>
-</div></div></section>
-
-
-<section id="services"><div class="wrap">
+<a class="nx" href="#/services" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>الخدمات</b><i>←</i></div></a></main>
+<main class="view v-services" id="v-services" style="--a1:rgba(0,194,255,.45);--a2:rgba(36,79,255,.35);--ac:#00c2ff"><div class="ph"><div class="phb" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em class="bn">02</em></div><div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><b>الخدمات</b></div><div class="eyebrow" style="margin-top:14px">SERVICES</div><div class="pt" role="heading" aria-level="1"><span class="pw"><span style="--i:0">الخدمات</span></span> </div><p class="ps">كل خدمة مكتوب فيها اللي هتستلمه بالتفصيل.</p><div class="pcs"><span class="pc">تصميم 200 ج</span><span class="pc">غلاف 350 ج</span><span class="pc">هوية كاملة 500 ج</span></div></div></div><section id="services"><div class="wrap">
 <div class="rv"><span class="eyebrow">SERVICES</span><h2>خدماتنا <span class="grad">وإنت بتستلم إيه بالظبط</span></h2><p class="lead">كل خدمة مكتوب فيها اللي بتاخده بالتفصيل، وكل واحدة تقدر تطلبها من زرار واحد.</p></div>
 <div class="svg"><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.3.3-2.3 1.7-2.3H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><h3>تصميمات سوشيال ميديا</h3><p>بوستات حجز ومراجعات وتكريم وإعلانات بشكل واحد مرتب باسم صفحتك.</p><ul><li>تصميم بمقاس 1080×1350 جاهز للنشر</li><li>قالب موحد بألوان وخطوط صفحتك</li><li>تعديل على كل تصميم</li><li>بتعتمده قبل النشر</li></ul><div class="gt"><b>بتستلم:</b> ملفات صور جاهزة للنشر على فيسبوك وإنستجرام</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7" target="_blank" rel="noopener">اطلب الخدمة دي</a></div><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></div><h3>أغلفة كتب ومذكرات</h3><p>غلاف يخلّي الكتاب أو المذكرة يتميز في المكتبة وعلى الشاشة.</p><ul><li>تصميم الغلاف الأمامي والخلفي</li><li>تظبيط المقاس حسب الطباعة</li><li>ألوان ثابتة مع هوية المدرس</li><li>تعديل على الغلاف</li></ul><div class="gt"><b>بتستلم:</b> ملف غلاف جاهز للطباعة ونسخة للنشر الإلكتروني</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A3%D9%88%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9" target="_blank" rel="noopener">اطلب الخدمة دي</a></div><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.6 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg></div><h3>هوية بصرية كاملة</h3><p>شعار وألوان وخطوط وقوالب. الأساس اللي كل شغلك بعد كده بيتبني عليه.</p><ul><li>شعار بنسخ للاستخدام المختلفة</li><li>لوحة ألوان وخطوط محددة</li><li>قوالب جاهزة للبوستات</li><li>اتجاه بصري بتعتمده الأول</li></ul><div class="gt"><b>بتستلم:</b> ملفات الشعار والقوالب وملخص الهوية</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%28500%20%D8%AC%29" target="_blank" rel="noopener">اطلب الخدمة دي</a></div><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></div><h3>محتوى وريلز</h3><p>بنفكر معاك تنزّل إيه وإمتى، وبنكتب وننتج اللي يخلّي الناس تتابعك.</p><ul><li>خطة محتوى وجدول نشر</li><li>كابشن لكل تصميم</li><li>سيناريوهات ونصوص بنكتبها عنك</li><li>مونتاج ريلز بعناوين وترجمة</li></ul><div class="gt"><b>بتستلم:</b> خطة وكابشن وفيديوهات مونتاج جاهزة للنشر</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2" target="_blank" rel="noopener">اطلب الخدمة دي</a></div><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>إعلانات ممولة</h3><p>بنشغّل حملاتك ونجرّب أنهي رسالة وأنهي جمهور أنسب، ونتابع النتيجة.</p><ul><li>تظبيط وتشغيل الحملات</li><li>تجربة رسائل وجماهير</li><li>متابعة الأداء أول بأول</li><li>ميزانية الإعلان بتتدفع للمنصة مباشرة</li></ul><div class="gt"><b>بتستلم:</b> تقرير بالاستفسارات والنتيجة</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%85%D9%88%D9%84%D8%A9" target="_blank" rel="noopener">اطلب الخدمة دي</a></div><div class="sv rv" data-spot><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>متابعة شهرية</h3><p>باقة شهرية بتضمن حضور ثابت من غير ما تفكر كل يوم تنزّل إيه.</p><ul><li>تصميمات وكابشن كل شهر</li><li>تقويم محتوى</li><li>أولوية في التسليم</li><li>تقرير ومقترحات للشهر الجاي</li></ul><div class="gt"><b>بتستلم:</b> باقة شهرية على اختيارك من 700 ج</div><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب الخدمة دي</a></div></div>
 <div class="inc rv"><h3>في كل طلب، من غير تكلفة زيادة</h3><div class="ig"><div><i>✓</i>ملفات جاهزة للنشر</div><div><i>✓</i>تعديل على كل تصميم</div><div><i>✓</i>اعتماد قبل النشر</div><div><i>✓</i>قالب بهوية صفحتك</div><div><i>✓</i>متابعة على واتساب</div></div></div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
+<section id="process"><div class="wrap">
+<div class="rv" style="text-align:center"><span class="eyebrow">PROCESS</span><h2>طريقة العمل <span class="grad">بسيطة وواضحة</span></h2><p class="lead" style="margin-inline:auto">كل مرحلة بتعتمدها إنت قبل ما نكمل. مفيش حاجة بتحصل من وراك.</p></div>
+<div class="st">
+<div class="sp rv" style="--d:0"><i>1</i><div><h3>بنسمعك</h3><p>مكالمة قصيرة نفهم فيها نشاطك وجمهورك وهدفك.</p></div></div>
+<div class="sp rv" style="--d:1"><i>2</i><div><h3>نحلل ونخطط</h3><p>تحليل وضعك ومنافسيك واستراتيجية واضحة.</p></div></div>
+<div class="sp rv" style="--d:2"><i>3</i><div><h3>اتجاه بصري</h3><p>ألوان وخطوط ونمط تعتمده قبل الإنتاج.</p></div></div>
+<div class="sp rv" style="--d:3"><i>4</i><div><h3>إنتاج واعتماد</h3><p>نصمم ونكتب ونرجّعلك، وتعتمد قبل النشر.</p></div></div>
+<div class="sp rv" style="--d:4"><i>5</i><div><h3>قياس وتحسين</h3><p>تقرير شهري بالأرقام ومقترحات للشهر الجاي.</p></div></div>
+</div></div></section>
+
+<a class="nx" href="#/pricing" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>الأسعار والباقات</b><i>←</i></div></a></main>
+<main class="view v-pricing" id="v-pricing" style="--a1:rgba(44,255,154,.26);--a2:rgba(0,194,255,.35);--ac:#2cff9a"><div class="ph"><div class="phb" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em class="bn">03</em></div><div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><b>الأسعار والباقات</b></div><div class="eyebrow" style="margin-top:14px">PRICING</div><div class="pt" role="heading" aria-level="1"><span class="pw"><span style="--i:0">الأسعار</span></span> <span class="pw"><span style="--i:1">والباقات</span></span> </div><p class="ps">أسعار واضحة بالجنيه، وكل ما تزود الكمية سعر التصميم بينزل.</p><div class="pcs"><span class="pc">من 200 ج للتصميم</span><span class="pc">السعر بينزل مع الكمية</span><span class="pc">عرض الترشيح</span></div></div></div><section id="pricing"><div class="wrap">
 <div class="rv"><span class="eyebrow">PRICING</span><h2>أسعار <span class="grad">واضحة</span> على قد هدفك</h2><p class="lead">كل الأسعار بالجنيه المصري. التصميم بـ 200 جنيه، وكل ما تزود الكمية سعر التصميم بينزل.</p></div>
 <div class="ofr rv"><span>اطلب أكتر <b>وادفع أقل</b> عن كل تصميم</span><span style="font-size:15px;font-weight:500">من 200 ج للتصميم لحد 130 ج</span></div>
 <div class="tabs rv" id="tabs"><button class="tb on" data-t="m">باقات شهرية</button><button class="tb" data-t="s">بالكمية</button><button class="tb" data-t="c">أغلفة وهوية</button><button class="tb" data-t="o">عروض</button></div>
@@ -655,6 +698,26 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 </div>
 </div></section>
 
+<section style="padding-top:0"><div class="wrap"><div class="rf rv zi">
+<div style="position:relative;z-index:1"><span class="eyebrow" style="color:#fff">REFERRAL</span><h2>رشّح زميل، وخدوا الاتنين هدية</h2>
+<p>عن كل مدرس ترشّحه وبدأ معانا: حضرتك تاخد تصميم سوشيال ميديا هدية (بقيمة 200 ج)، وزميلك ياخد خصم 10% على أول طلب.</p>
+<ul><li>لو رشّحت 3 مدرسين، غلاف كتاب هدية (بقيمة 350 ج)</li><li>وتقدروا تبدأوا مع بعض: 10 تصميمات لكل واحد بـ 1,400 ج بدل 2,000</li><li>مفيش حد أقصى لعدد الترشيحات</li><li>الهدية بتتسجّل أول ما زميلك يبدأ معانا</li></ul>
+<div class="cta"><a class="btn wh" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%20%D9%88%D8%A3%D9%86%D8%B5%D8%AD%D9%83%20%D8%A8%D9%8A%D9%87%D9%85.%20%D9%84%D9%88%20%D9%83%D9%84%D9%85%D8%AA%D9%87%D9%85%20%D9%82%D9%88%D9%84%20%D8%A5%D9%86%D9%83%20%D9%85%D8%B1%D8%B4%D9%91%D8%AD%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%81%D9%8A." target="_blank" rel="noopener">ابعت الترشيح لزميلك</a><a class="btn gh" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AC%D9%91%D9%84%20%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD%20%D8%B2%D9%85%D9%8A%D9%84%20%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD." target="_blank" rel="noopener">سجّل ترشيحك</a></div></div>
+<div class="rg"><div>حضرتك <em>+ تصميم هدية</em></div><div>زميلك <em>+ خصم 10%</em></div><div>3 ترشيحات <em>+ غلاف كتاب</em></div></div>
+</div></div></section>
+
+<a class="nx" href="#/about" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>عن الاستوديو</b><i>←</i></div></a></main>
+<main class="view v-about" id="v-about" style="--a1:rgba(255,170,60,.3);--a2:rgba(255,77,77,.28);--ac:#ffb04d"><div class="ph"><div class="phb" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em class="bn">04</em></div><div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><b>عن الاستوديو</b></div><div class="eyebrow" style="margin-top:14px">ABOUT</div><div class="pt" role="heading" aria-level="1"><span class="pw"><span style="--i:0">عن</span></span> <span class="pw"><span style="--i:1">الاستوديو</span></span> </div><p class="ps">استوديو للمدرسين: تصميم ومحتوى وإعلانات في مكان واحد.</p><div class="pcs"><span class="pc">تعديل لكل تصميم</span><span class="pc">اعتماد منك قبل النشر</span><span class="pc">فريق للمدرسين بس</span></div></div></div><section id="about" style="background:linear-gradient(180deg,transparent,rgba(10,20,80,.55),transparent)"><div class="wrap ab">
+<div class="av rv zi"><div class="rings"><i></i><i></i><i></i></div><img class="lo" data-logo alt="رشدي استوديو"></div>
+<div class="rv">
+<span class="eyebrow">ABOUT THE STUDIO</span>
+<h2 class="nm">رشدي <span class="grad">استوديو</span></h2><div class="rl">استوديو تصميم وتسويق للمدرسين</div>
+<p>رشدي استوديو فريق متخصص في شغل المدرسين: مصممين وكتّاب محتوى ومتخصصين إعلانات بيشتغلوا على صفحتك كأنها مشروعك.</p>
+<p>بنشتغل بنظام الشركات: كل مرحلة بتتعرض عليك وبتعتمدها، ومفيش حاجة بتحصل من وراك. الهدف إن المدرس يشرح كويس ويظهر كويس.</p>
+<div class="fa"><div><b>فريق متخصص</b><span>تصميم ومحتوى وإعلانات في مكان واحد</span></div><div><b>للمدرسين بس</b><span>فاهمين الحجز والمراجعات والمواسم</span></div><div><b>نظام اعتماد</b><span>كل مرحلة بتعتمدها قبل النشر</span></div><div><b>متابعة شهرية</b><span>تقارير بالأرقام ومقترحات للشهر الجاي</span></div></div>
+<div class="lk"><a class="btn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">كلّمنا على واتساب</a><a class="btn gh" href="#pricing">شوف الأسعار</a></div>
+</div></div></section>
+
 <section id="vs"><div class="wrap">
 <div class="rv" style="text-align:center"><span class="eyebrow">WHY US, NOT ANOTHER STUDIO</span><h2>ليه <span class="grad">رشدي استوديو</span> وليه مش أي شركة تانية؟</h2><p class="lead" style="margin-inline:auto">مقارنة صريحة بينا وبين المصمم الفري لانس والشركة العادية.</p></div>
 <div class="vt rv"><div class="vr vh"><div></div><div class="us">رشدي استوديو</div><div>مصمم فري لانس</div><div>شركة تسويق عامة</div></div>
@@ -685,40 +748,33 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 <div class="wc rv" data-spot style="--d:3"><em>04</em><h3>تقارير وأرقام</h3><p>متابعة شهرية بالأرقام ومقترحات للشهر اللي بعده.</p></div>
 </div></div></section>
 
-<section id="about" style="background:linear-gradient(180deg,transparent,rgba(10,20,80,.55),transparent)"><div class="wrap ab">
-<div class="av rv zi"><div class="rings"><i></i><i></i><i></i></div><img class="lo" data-logo alt="رشدي استوديو"></div>
-<div class="rv">
-<span class="eyebrow">ABOUT THE STUDIO</span>
-<h2 class="nm">رشدي <span class="grad">استوديو</span></h2><div class="rl">استوديو تصميم وتسويق للمدرسين</div>
-<p>رشدي استوديو فريق متخصص في شغل المدرسين: مصممين وكتّاب محتوى ومتخصصين إعلانات بيشتغلوا على صفحتك كأنها مشروعك.</p>
-<p>بنشتغل بنظام الشركات: كل مرحلة بتتعرض عليك وبتعتمدها، ومفيش حاجة بتحصل من وراك. الهدف إن المدرس يشرح كويس ويظهر كويس.</p>
-<div class="fa"><div><b>فريق متخصص</b><span>تصميم ومحتوى وإعلانات في مكان واحد</span></div><div><b>للمدرسين بس</b><span>فاهمين الحجز والمراجعات والمواسم</span></div><div><b>نظام اعتماد</b><span>كل مرحلة بتعتمدها قبل النشر</span></div><div><b>متابعة شهرية</b><span>تقارير بالأرقام ومقترحات للشهر الجاي</span></div></div>
-<div class="lk"><a class="btn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">كلّمنا على واتساب</a><a class="btn gh" href="#pricing">شوف الأسعار</a></div>
+<section id="who"><div class="wrap">
+<div class="rv" style="text-align:center"><span class="eyebrow">FOR YOU</span><h2>إنت فين دلوقتي؟ <span class="grad">ابدأ من الأنسب ليك</span></h2><p class="lead" style="margin-inline:auto">اختار اللي يشبه وضعك، ودوس على الزرار وهنبدأ بنفس الاتجاه.</p></div>
+<div class="wo">
+<a class="wf rv" data-spot style="--d:0" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%281%2C350%20%D8%AC%29" target="_blank" rel="noopener"><em>أول مرة</em><h3>لسه ببدأ ومعنديش هوية</h3><p>باقة المدرس الجديد: هوية كاملة و6 تصميمات.</p><b>1,350 ج<i>اطلبها ←</i></b></a>
+<a class="wf rv" data-spot style="--d:1" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9%20%282%2C200%20%D8%AC%29" target="_blank" rel="noopener"><em>انتظام</em><h3>عندي صفحة وعايز أنزل بانتظام</h3><p>باقة النمو: 15 تصميم + كابشن + تقويم محتوى.</p><b>2,200 ج / شهر<i>اطلبها ←</i></b></a>
+<a class="wf rv" data-spot style="--d:2" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%2010%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%20%281%2C600%20%D8%AC%29" target="_blank" rel="noopener"><em>موسم</em><h3>موسم حجز أو مراجعات ومحتاج كمية</h3><p>10 تصميمات بسعر 160 ج للتصميم.</p><b>1,600 ج<i>اطلبها ←</i></b></a>
+<a class="wf rv" data-spot style="--d:3" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A3%D9%88%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%28350%20%D8%AC%29" target="_blank" rel="noopener"><em>كتاب</em><h3>عندي كتاب أو مذكرة محتاجة غلاف</h3><p>غلاف جاهز للطباعة والنشر الإلكتروني.</p><b>350 ج<i>اطلبه ←</i></b></a>
 </div></div></section>
 
-<section id="process"><div class="wrap">
-<div class="rv" style="text-align:center"><span class="eyebrow">PROCESS</span><h2>طريقة العمل <span class="grad">بسيطة وواضحة</span></h2><p class="lead" style="margin-inline:auto">كل مرحلة بتعتمدها إنت قبل ما نكمل. مفيش حاجة بتحصل من وراك.</p></div>
-<div class="st">
-<div class="sp rv" style="--d:0"><i>1</i><div><h3>بنسمعك</h3><p>مكالمة قصيرة نفهم فيها نشاطك وجمهورك وهدفك.</p></div></div>
-<div class="sp rv" style="--d:1"><i>2</i><div><h3>نحلل ونخطط</h3><p>تحليل وضعك ومنافسيك واستراتيجية واضحة.</p></div></div>
-<div class="sp rv" style="--d:2"><i>3</i><div><h3>اتجاه بصري</h3><p>ألوان وخطوط ونمط تعتمده قبل الإنتاج.</p></div></div>
-<div class="sp rv" style="--d:3"><i>4</i><div><h3>إنتاج واعتماد</h3><p>نصمم ونكتب ونرجّعلك، وتعتمد قبل النشر.</p></div></div>
-<div class="sp rv" style="--d:4"><i>5</i><div><h3>قياس وتحسين</h3><p>تقرير شهري بالأرقام ومقترحات للشهر الجاي.</p></div></div>
-</div></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="rf rv zi">
-<div style="position:relative;z-index:1"><span class="eyebrow" style="color:#fff">REFERRAL</span><h2>رشّح زميل، وخدوا الاتنين هدية</h2>
-<p>عن كل مدرس ترشّحه وبدأ معانا: حضرتك تاخد تصميم سوشيال ميديا هدية (بقيمة 200 ج)، وزميلك ياخد خصم 10% على أول طلب.</p>
-<ul><li>لو رشّحت 3 مدرسين، غلاف كتاب هدية (بقيمة 350 ج)</li><li>وتقدروا تبدأوا مع بعض: 10 تصميمات لكل واحد بـ 1,400 ج بدل 2,000</li><li>مفيش حد أقصى لعدد الترشيحات</li><li>الهدية بتتسجّل أول ما زميلك يبدأ معانا</li></ul>
-<div class="cta"><a class="btn wh" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%20%D9%88%D8%A3%D9%86%D8%B5%D8%AD%D9%83%20%D8%A8%D9%8A%D9%87%D9%85.%20%D9%84%D9%88%20%D9%83%D9%84%D9%85%D8%AA%D9%87%D9%85%20%D9%82%D9%88%D9%84%20%D8%A5%D9%86%D9%83%20%D9%85%D8%B1%D8%B4%D9%91%D8%AD%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%81%D9%8A." target="_blank" rel="noopener">ابعت الترشيح لزميلك</a><a class="btn gh" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AC%D9%91%D9%84%20%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD%20%D8%B2%D9%85%D9%8A%D9%84%20%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD." target="_blank" rel="noopener">سجّل ترشيحك</a></div></div>
-<div class="rg"><div>حضرتك <em>+ تصميم هدية</em></div><div>زميلك <em>+ خصم 10%</em></div><div>3 ترشيحات <em>+ غلاف كتاب</em></div></div>
+<a class="nx" href="#/order" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>اطلب</b><i>←</i></div></a></main>
+<main class="view v-order" id="v-order" style="--a1:rgba(36,79,255,.5);--a2:rgba(37,211,102,.3);--ac:#25d366"><div class="ph"><div class="phb" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em class="bn">05</em></div><div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><b>اطلب</b></div><div class="eyebrow" style="margin-top:14px">ORDER</div><div class="pt" role="heading" aria-level="1"><span class="pw"><span style="--i:0">اطلب</span></span> </div><p class="ps">اختار الخدمة، شوف السعر، وابعت طلبك على واتساب.</p><div class="pcs"><span class="pc">مفيش دفع قبل الاتفاق</span><span class="pc">رد سريع على واتساب</span></div></div></div><section id="order" style="padding-top:70px"><div class="wrap">
+<div class="qo rv zi">
+<div class="qh"><span class="eyebrow">ORDER IN 30 SECONDS</span><h2>اطلب من هنا <span class="grad">ومن غير لف</span></h2><p class="lead">اختار اللي عايزه، السعر بيظهر قدامك، وبتدوس زرار واحد وطلبك يوصلنا على واتساب جاهز.</p></div>
+<div class="qb2">
+<div class="qs"><b>1</b><span>اختار الخدمة</span>
+<div class="qc" id="qk"><button class="on" data-k="d">تصميمات سوشيال</button><button data-k="c">أغلفة كتب</button><button data-k="m">باقة شهرية</button><button data-k="i">هوية كاملة</button></div></div>
+<div class="qs"><b>2</b><span>اختار الكمية أو الباقة</span><div class="qc" id="qq"></div></div>
+<div class="qr"><div><small>طلبك</small><strong id="qn">-</strong><em id="qi"></em></div><div class="qp"><b id="qpv">0</b><span>جنيه</span><i id="qpp"></i></div>
+<a class="btn big" id="qa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب ←</a></div>
+</div>
+<div class="qf"><span>✓ مفيش دفع قبل ما تتفق على التفاصيل</span><span>✓ بتعتمد كل تصميم قبل النشر</span><span>✓ رد سريع على واتساب</span></div>
 </div></div></section>
 
 <section id="faq"><div class="wrap">
 <div class="rv" style="text-align:center"><span class="eyebrow">FAQ</span><h2>أسئلة <span class="grad">بتتسأل كتير</span></h2></div>
 <div class="fqw rv"><div class="q"><button class="qb" aria-expanded="false"><span>هل الأسعار ثابتة؟</span><i></i></button><div class="qa"><div><p>الأسعار المكتوبة هي الأسعار الحالية. لو شغلك أكبر أو فيه طلبات خاصة بنحدد التفاصيل والسعر في عرض واضح قبل ما نبدأ.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>إزاي أوفّر أكتر؟</span><i></i></button><div class="qa"><div><p>كل ما تطلب تصميمات أكتر سعر التصميم بينزل: من 200 ج للتصميم الواحد لحد 130 ج لو طلبت 40 تصميم. والباقات الشهرية بتضم الكابشن وخطة المحتوى فوق التصميمات.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>إيه الفرق بين الكمية والباقة الشهرية؟</span><i></i></button><div class="qa"><div><p>الكمية بتشتريها مرة وتستعملها وقت ما تحب. الباقة الشهرية فيها تصميمات وكابشن وخطة محتوى ومتابعة، وبتضمن حضور ثابت طول الشهر.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>هل ميزانية الإعلانات داخل الباقة؟</span><i></i></button><div class="qa"><div><p>لا. ميزانية الإعلان بتتدفع للمنصة مباشرة ومنفصلة عن أتعاب الاستوديو، وبنحددها معاك بعد ما نفهم العرض والجمهور.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>أبدأ إزاي؟</span><i></i></button><div class="qa"><div><p>ابعتلنا على واتساب أو املا النموذج تحت. بنحدد مكالمة قصيرة نفهم فيها نشاطك وجمهورك وهدفك، وبعدها نبعتلك عرض واضح.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>أنا مدرس ومعنديش هوية خالص، أعمل إيه؟</span><i></i></button><div class="qa"><div><p>ابدأ بباقة المدرس الجديد: هوية كاملة و6 تصميمات. بنبني الألوان والخطوط والقوالب الأول وبعدين نبدأ المحتوى.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>هتصوروا فيديوهات؟</span><i></i></button><div class="qa"><div><p>التصوير مش داخل الباقات تلقائيًا. بنتفق عليه لو محتاجه. بنكتب السيناريو وبنوجّهك وبنعمل المونتاج على فيديو بتصوره إنت.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>كام تعديل ليا؟</span><i></i></button><div class="qa"><div><p>كل تصميم عليه تعديل، وكل مرحلة بتتعرض عليك وبتعتمدها قبل ما نكمل. أي طلب أكبر بنحدده في العرض.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>هل بتضمنوا نتايج أو عدد حجوزات؟</span><i></i></button><div class="qa"><div><p>لا بنعد بنتايج مضمونة. بنتفق على مؤشرات واضحة زي الاستفسارات والتسجيلات، وبنراجع الأرقام معاك كل شهر.</p></div></div></div><div class="q"><button class="qb" aria-expanded="false"><span>بتسلموا الشغل بأنهي صيغة؟</span><i></i></button><div class="qa"><div><p>ملفات جاهزة للنشر بمقاس 1080×1350 للمنشورات، وللطباعة في الأغلفة، ونسخ الشعار بصيغ الاستخدام المختلفة.</p></div></div></div></div></div></section>
-
-<section style="padding:20px 0 0"><div class="wrap"><div class="cb rv zi"><div><h2>جاهز تبدأ؟ طلبك على بعد ضغطة</h2><p>اطلب تصميم أو باقة دلوقتي، ولو محتار كلمنا ونرشّحلك الأنسب.</p></div><div class="cta"><a class="btn wh big" href="#order">اطلب دلوقتي</a><a class="btn gh big" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">واتساب</a></div></div></div></section>
 
 <section id="contact" style="background:radial-gradient(ellipse at 50% 100%,rgba(36,79,255,.25),transparent 65%)"><div class="wrap ct">
 <div class="rv"><span class="eyebrow">CONTACT</span><h2>هات فكرتك <span class="grad">وسيبلنا الباقي</span></h2><p class="lead">احكيلنا عن مادتك وعايز توصل لمين، وإحنا هنسمعك الأول وبعدين نقترح عليك اللي يناسبك. من غير أي التزام.</p>
@@ -735,6 +791,7 @@ h1{font-size:clamp(42px,6.4vw,92px);line-height:1.1}
 <small style="color:var(--mut)">الميزانية للتخطيط فقط ومش التزام بسعر. بياناتك بتتبعت في رسالة واتساب جاهزة.</small>
 </form></div></section>
 
+<a class="nx" href="#/home" data-spot><div class="wrap"><span class="nxl">الصفحة الجاية</span><b>الرئيسية</b><i>←</i></div></a></main>
 <footer><div class="wrap fw"><div class="lg"><img data-logo alt="">رشدي استوديو <span style="font:500 12px Inter;color:var(--mut);margin-inline-start:8px">BEYOND THE FRAME</span></div><div>© 2026 رشدي استوديو. كل الحقوق محفوظة.</div></div></footer>
 
 <div class="gt2" id="gt" role="dialog" aria-label="ترحيب"><button class="x" aria-label="إغلاق">✕</button><b><span class="wv">👋</span> <span id="gg">أهلاً بيك</span></b><p>أهلاً بحضرتك في رشدي استوديو، فريق شغله مدرسين بس. محتاج تصميم أو باقة لصفحتك؟ اختار وابعت طلبك على واتساب في ثواني.</p><div class="gb"><a class="btn" href="#order">اطلب دلوقتي</a><a class="btn gh" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D8%B4%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">واتساب</a></div></div>
@@ -787,9 +844,7 @@ var mb=$('#mb'),nl=$('#nl');
 mb.onclick=function(){mb.classList.toggle('x');nl.classList.toggle('open')};
 $$('#nl a').forEach(function(a){a.onclick=function(){mb.classList.remove('x');nl.classList.remove('open')}});
 /* active link */
-var secs=$$('section[id]'),links=$$('#nl a');
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(function(s){so.observe(s)});
+var links=$$('#nl a');
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(function(e){io.observe(e)});if(/[?&]all/.test(location.search)){var st=document.createElement('style');st.textContent='*,*::before,*::after{transition:none!important}#ld{display:none!important}.hero{min-height:880px!important}.lb{display:none}';document.head.appendChild(st);go();$$('.rv').forEach(function(e){e.classList.add('in')});$$('.proof b').forEach(function(b){b.textContent=b.dataset.n+(b.dataset.s||'')})}
@@ -916,7 +971,28 @@ function goTo(y){var y0=scrollY,d=y-y0;if(rm||Math.abs(d)<4){scrollTo(0,y);retur
   a.onfinish=function(){document.documentElement.style.scrollBehavior='auto';scrollTo(0,y);setTimeout(function(){wipe.animate([{transform:'scaleY(1)',transformOrigin:'bottom'},{transform:'scaleY(0)',transformOrigin:'bottom'}],{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});document.documentElement.style.scrollBehavior=''},60)};return}
  var t0=null,dur=Math.min(1100,500+Math.abs(d)*.25);document.documentElement.style.scrollBehavior='auto';
  (function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1);scrollTo(0,y0+d*ease(p));if(p<1)requestAnimationFrame(f);else document.documentElement.style.scrollBehavior=''})(performance.now())}
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();goTo(t.getBoundingClientRect().top+scrollY-(id==='#top'?0:80))});
+var V=['home','works','services','pricing','about','order'],VN={home:'الرئيسية',works:'شغلنا',services:'الخدمات',pricing:'الأسعار والباقات',about:'عن الاستوديو',order:'اطلب'},cur='home',pend=null,vw={};
+V.forEach(function(v){vw[v]=document.getElementById('v-'+v)});var BT=document.title;
+function idv(id){var t=document.getElementById(id);var w=t&&t.closest('.view');return w?w.id.slice(2):null}
+function apply(v,id){cur=v;V.forEach(function(k){vw[k].classList.toggle('act',k===v)});document.body.setAttribute('data-view',v);
+ links.forEach(function(l){l.classList.toggle('on',l.dataset.v===v)});document.title=v==='home'?BT:VN[v]+' | رشدي استوديو';
+ document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);
+ if(id){var t=document.getElementById(id);if(t)scrollTo(0,t.getBoundingClientRect().top+scrollY-80)}
+ setTimeout(function(){document.documentElement.style.scrollBehavior=''},50);
+ if(v==='works'&&typeof loadB==='function')loadB();
+ var m=$('#nl');m&&m.classList.remove('open');document.body.classList.remove('mo');window.dispatchEvent(new Event('scroll'))}
+function route(v,id){if(!vw[v])v='home';if(v===cur){if(id){var t=document.getElementById(id);t&&goTo(t.getBoundingClientRect().top+scrollY-80)}else goTo(0);return}
+ if(rm||!wipe.animate){apply(v,id);return}
+ var a=wipe.animate([{transform:'scaleY(0)',transformOrigin:'top'},{transform:'scaleY(1)',transformOrigin:'top'}],{duration:380,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
+ a.onfinish=function(){apply(v,id);setTimeout(function(){wipe.animate([{transform:'scaleY(1)',transformOrigin:'bottom'},{transform:'scaleY(0)',transformOrigin:'bottom'}],{duration:480,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'})},80)}}
+function parse(){var h=location.hash||'';if(h.indexOf('#/')===0)return [h.slice(2)||'home',null];if(h.length>1){var v=idv(h.slice(1));if(v)return [v,h.slice(1)]}return ['home',null]}
+window.addEventListener('hashchange',function(){var p=parse();if(pend){p=[p[0],pend];pend=null}route(p[0],p[1])});
+var p0=parse();if(p0[0]!=='home'||p0[1])apply(p0[0],p0[1]);else{links.forEach(function(l){l.classList.toggle('on',l.dataset.v==='home')});document.body.setAttribute('data-view','home')}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;e.preventDefault();
+ if(id.indexOf('#/')===0){var v=id.slice(2);if(location.hash===id)route(v);else location.hash=id;return}
+ var t=document.querySelector(id);if(!t)return;var v=idv(id.slice(1));
+ if(v&&v!==cur){pend=id.slice(1);if(location.hash==='#/'+v){pend=null;route(v,id.slice(1))}else location.hash='#/'+v;return}
+ goTo(t.getBoundingClientRect().top+scrollY-(id==='#top'?0:80))});
 })();
 /* form */
 $('#fm').onsubmit=function(e){e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value.trim()};
