@@ -352,7 +352,7 @@ section+section::before{content:"";position:absolute;top:0;left:50%;width:min(va
 <div class="mq" aria-hidden="true"><div class="mt"><span>هوية بصرية</span><span>تصميم سوشيال ميديا</span><span>ريلز ومونتاج</span><span>إعلانات ممولة</span><span>أغلفة كتب ومذكرات</span><span>بورتريه 3D</span><span>خطة محتوى</span><span>هوية بصرية</span><span>تصميم سوشيال ميديا</span><span>ريلز ومونتاج</span><span>إعلانات ممولة</span><span>أغلفة كتب ومذكرات</span><span>بورتريه 3D</span><span>خطة محتوى</span></div></div>
 
 
-<div class="ts"><div class="wrap tsg"><div><b data-n="200" data-s=" ج">0</b><span>سعر التصميم الواحد</span></div><div><b data-n="15" data-s="+">0</b><span>تصميم في معرض أعمالنا</span></div><div><b>1</b><span>تعديل على كل تصميم</span></div><div><b>100%</b><span>اعتماد منك قبل النشر</span></div></div></div>
+<div class="ts"><div class="wrap tsg"><div><b data-n="200" data-s=" ج">0</b><span>سعر التصميم الواحد</span></div><div><b data-n="15" data-s="+">0</b><span>تصميم في معرض أعمالنا</span></div><div><b>1</b><span>تعديل على كل تصميم</span></div><div><b>✓</b><span>اعتماد منك قبل النشر</span></div></div></div>
 <section id="order" style="padding-top:70px"><div class="wrap">
 <div class="qo rv zi">
 <div class="qh"><span class="eyebrow">ORDER IN 30 SECONDS</span><h2>اطلب من هنا <span class="grad">ومن غير لف</span></h2><p class="lead">اختار اللي عايزه، السعر بيظهر قدامك، وبتدوس زرار واحد وطلبك يوصلنا على واتساب جاهز.</p></div>
@@ -660,6 +660,9 @@ $('#qq').onclick=function(e){var b=e.target.closest('button');if(!b)return;qix=+
 qrender();
 /* service order links */
 var SV={DES:'تصميمات سوشيال ميديا',COV:'غلاف كتاب أو مذكرة',IDN:'هوية بصرية كاملة',CNT:'محتوى وريلز',ADS:'إعلانات ممولة',MON:'باقة شهرية'};
+/* trust counters */
+(function(){var els=$$('.tsg b[data-n]');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.textContent=e.dataset.n+(e.dataset.s||'')});return}
+var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);count(x.target)}})},{threshold:.3});els.forEach(function(e){o.observe(e)})})();
 /* form */
 $('#fm').onsubmit=function(e){e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value.trim()};
  var t='أهلاً رشدي استوديو،\nالاسم: '+v('n')+'\nالمادة/المجال: '+v('m')+'\nالخدمة: '+v('s')+'\nالميزانية التقريبية: '+v('b')+(v('l')?'\nرابط الصفحة: '+v('l'):'')+(v('t')?'\nالرسالة: '+v('t'):'');
