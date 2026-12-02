@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "promo": {
+    "active": true,
+    "percent": 50,
+    "endsAt": "2026-12-03T01:30:00+02:00",
+    "title": "خصم {p} على كل الباقات والعروض",
+    "sub": "العرض ينتهي بعد 24 ساعة بس",
+    "ribbon": "🔥 خصم <b>{p}</b> على كل الباقات · ينتهي بعد"
+  },
+  "announce": { "on": false, "text": "", "link": "", "linkText": "" },
+  "priceMap": {},
+  "texts": [],
+  "hide": [],
+  "whatsapp": "201101090427"
+}
