@@ -81,7 +81,7 @@ if(ex&&wks.length){
  ex.parentNode.insertBefore(sec,ex);
  var tr=$('.rsp-track',sec),filled=0;
  function fill(){if(filled)return;var ready=wks.filter(function(w){return $('img',w).src});if(ready.length<wks.length){return}filled=1;
-  var cards=wks.map(function(w,k){var c=document.createElement('div');c.className='rsp-card';c.dataset.k=k;c.setAttribute('role','button');c.setAttribute('aria-label',$('img',w).alt);var m=document.createElement('img');m.src=$('img',w).src;m.alt=$('img',w).alt;m.loading='lazy';c.appendChild(m);return c});
+  var cards=wks.map(function(w,k){var c=document.createElement('div');c.className='rsp-card';c.dataset.k=k;c.setAttribute('role','button');c.setAttribute('aria-label',$('img',w).alt);c.style.aspectRatio=(w.style.getPropertyValue('--ar')||'4/5').replace(/\s/g,'');var m=document.createElement('img');m.src=$('img',w).src;m.alt=$('img',w).alt;c.appendChild(m);return c});
   cards.forEach(function(c){tr.appendChild(c)});cards.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');tr.appendChild(d)})}
  var t=0;(function poll(){fill();if(!filled&&t++<60)setTimeout(poll,500)})();
  if('IntersectionObserver' in window){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(window.__loadB)window.__loadB();o2.disconnect()}},{rootMargin:'400px'});o2.observe(sec)}
