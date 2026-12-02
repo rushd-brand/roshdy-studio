@@ -29,7 +29,7 @@
 @keyframes rspMq{to{transform:translateX(-50%)}}
 .rsp-card{flex:none;height:300px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--line),0 20px 40px -22px #000;cursor:zoom-in;transition:transform .5s var(--ease),box-shadow .5s;background:#0a1450}
 .rsp-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 30px 50px -20px #000,0 0 0 1px var(--cy)}
-.rsp-card img{height:100%;width:auto;display:block}
+.rsp-card img{height:100%;width:100%;object-fit:cover;display:block}
 .rsp-mq::before,.rsp-mq::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
 .rsp-mq::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .rsp-mq::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
