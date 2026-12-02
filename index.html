@@ -556,7 +556,7 @@ try{if(/[?&]preview=1/.test(location.search)){var p=localStorage.getItem('rs_pre
 var pr=C.promo||{},M=C.priceMap||{};window.__C=C;window.__PE=pr.endsAt?Date.parse(pr.endsAt):0;window.__PCT=+pr.percent||0;
 window.__P=!!pr.active&&window.__PCT>0&&Date.now()<window.__PE;
 window.__M=function(n){var v=M[n];return (v==null||v==='')?n:+v};
-window.__D=function(b){return window.__P?Math.round(b*(1-window.__PCT/100)):b};
+window.__D=function(b){return window.__P?Math.round(b*(1-window.__PCT/100)/5)*5:b};
 window.__H=function(n){return window.__D(window.__M(n))};
 window.__F=function(n){return n.toLocaleString('en')};
 window.__PM=function(t){return t.replace(/\(([\d,]+) ج/,function(m,a){var n=+a.replace(/,/g,'');return '('+window.__F(window.__H(n))+' ج'+(window.__P?' بعد خصم '+window.__PCT+'%':'')})};
@@ -694,14 +694,14 @@ nav{top:32px!important}body.hasp{padding-top:32px}.nl.open{top:106px!important}
 <div class="pn tgrid" id="pn-t"><article class="tr" data-tilt data-spot><div class="cnt"><b>1</b><span>صورة مصغرة</span></div>
 <div class="pr"><b data-n="250">250</b><span>ج</span></div><div class="pp">250 ج للصورة</div><div class="off nb0">سعر الصورة</div>
 <a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%201%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28250%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr" data-tilt data-spot><div class="cnt"><b>2</b><span>صورتين</span></div>
-<div class="pr"><b data-n="460">460</b><span>ج</span></div><div class="pp">230 ج للصورة</div><div class="off">وفّر 40 ج</div>
-<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%202%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28460%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr" data-tilt data-spot><div class="cnt"><b>3</b><span>صور</span></div>
-<div class="pr"><b data-n="660">660</b><span>ج</span></div><div class="pp">220 ج للصورة</div><div class="off">وفّر 90 ج</div>
-<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%203%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28660%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr hot" data-tilt data-spot><span class="tag">الأكثر طلبًا</span><div class="cnt"><b>5</b><span>صور</span></div>
-<div class="pr"><b data-n="1050">1,050</b><span>ج</span></div><div class="pp">210 ج للصورة</div><div class="off">وفّر 200 ج</div>
-<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%205%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%281%2C050%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr hot" data-tilt data-spot><span class="tag">أوفر سعر</span><div class="cnt"><b>10</b><span>صور</span></div>
-<div class="pr"><b data-n="1900">1,900</b><span>ج</span></div><div class="pp">190 ج للصورة</div><div class="off">وفّر 600 ج</div>
-<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%2010%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%281%2C900%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article></div>
+<div class="pr"><b <b>360</b><span>ج</span></div><div class="pp">180 ج للصورة</div><div class="off">وفّر 20 ج</div>
+<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%202%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28360%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr" data-tilt data-spot><div class="cnt"><b>3</b><span>صور</span></div>
+<div class="pr"><b <b>510</b><span>ج</span></div><div class="pp">170 ج للصورة</div><div class="off">وفّر 60 ج</div>
+<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%203%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28510%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr hot" data-tilt data-spot><span class="tag">الأكثر طلبًا</span><div class="cnt"><b>5</b><span>صور</span></div>
+<div class="pr"><b <b>800</b><span>ج</span></div><div class="pp">160 ج للصورة</div><div class="off">وفّر 150 ج</div>
+<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%205%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%28800%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr hot" data-tilt data-spot><span class="tag">أوفر سعر</span><div class="cnt"><b>10</b><span>صور</span></div>
+<div class="pr"><b <b>1,450</b><span>ج</span></div><div class="pp">145 ج للصورة</div><div class="off">وفّر 450 ج</div>
+<a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%2010%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%281%2C450%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article></div>
 <div class="pn tgrid c4" id="pn-c"><article class="tr" data-tilt data-spot><div class="cnt"><b>1</b><span>غلاف</span></div>
 <div class="pr"><b data-n="350">350</b><span>ج</span></div><div class="pp">350 ج للغلاف</div><div class="off nb0">سعر الغلاف</div>
 <a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%201%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A3%D9%88%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%28350%20%D8%AC%29" target="_blank" rel="noopener">اطلب</a></article><article class="tr" data-tilt data-spot><div class="cnt"><b>2</b><span>غلافين</span></div>
@@ -714,10 +714,10 @@ nav{top:32px!important}body.hasp{padding-top:32px}.nl.open{top:106px!important}
 <div class="pn pgrid" id="pn-o"><article class="pk hot" data-tilt data-spot data-until="2026-12-04T23:59:59+02:00"><span class="tag">لحد الجمعة بس</span><div class="eb">FIRST POST</div><h3>أول بوست بسعر خاص</h3>
 <div class="pr"><b>150</b><span>ج</span><em>لأول بوست</em></div><div class="off">وفّر 50 ج</div>
 <ul><li>للمدرس الجديد معانا بس</li><li>تصميم سوشيال ميديا بمقاس البوست</li><li>تعديل على التصميم</li><li>العرض ساري حتى الجمعة 4 ديسمبر</li></ul><p class="nt">بدل 200 ج. بوست واحد لكل مدرس.</p><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D8%AF%D8%B1%D8%B3%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%20%D8%A8%D9%88%D8%B3%D8%AA%20%D8%A8%D9%80%20150%20%D8%AC" target="_blank" rel="noopener">اطلب العرض</a></article><article class="pk hot" data-tilt data-spot><span class="tag">الأنسب للبداية</span><div class="eb">NEW TEACHER</div><h3>باقة المدرس الجديد</h3>
-<div class="pr"><b data-n="1350">1,350</b><span>ج</span><em>لمرة واحدة</em></div><div class="off">وفّر 350 ج</div>
+<div class="pr"><b <s class="was">1,350</s><b>1,010</b><span>ج</span><em>لمرة واحدة</em></div><div class="off">خصم 25%</div>
 <ul><li>هوية كاملة</li><li>6 تصميمات سوشيال ميديا</li><li>قوالب جاهزة للأسبوع الأول</li></ul><p class="nt">بدل 1,700 ج لو اشتريتهم لوحدهم (هوية 500 + 6 تصميمات × 200).</p><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%281%2C350%20%D8%AC%29" target="_blank" rel="noopener">اطلب العرض</a></article><article class="pk" data-tilt data-spot><div class="eb">CONTENT COMBO</div><h3>كومبو بوستات وصور مصغرة</h3>
-<div class="pr"><b data-n="1450">1,450</b><span>ج</span><em>لمرة واحدة</em></div><div class="off">وفّر 60 ج</div>
-<ul><li>5 تصميمات سوشيال ميديا</li><li>3 صور مصغرة لفيديوهاتك</li><li>تعديل على كل تصميم</li></ul><p class="nt">بدل 1,510 ج لو اشتريتهم لوحدهم (5 تصميمات 850 + 3 صور 660).</p><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%83%D9%88%D9%85%D8%A8%D9%88%205%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D9%883%20%D8%B5%D9%88%D8%B1%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%281%2C450%20%D8%AC%29" target="_blank" rel="noopener">اطلب العرض</a></article><article class="pk hot" data-tilt data-spot><span class="tag">وفّروا مع بعض</span><div class="eb">TWO COLLEAGUES</div><h3>عرض الزميلين</h3>
+<div class="pr"><b <s class="was">1,510</s><b>1,090</b><span>ج</span><em>لمرة واحدة</em></div><div class="off">خصم 25%</div>
+<ul><li>5 تصميمات سوشيال ميديا</li><li>3 صور مصغرة لفيديوهاتك</li><li>تعديل على كل تصميم</li></ul><p class="nt">بدل 1,510 ج لو اشتريتهم لوحدهم (5 تصميمات 850 + 3 صور 660).</p><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%83%D9%88%D9%85%D8%A8%D9%88%205%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D9%883%20%D8%B5%D9%88%D8%B1%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%20%281%2C090%20%D8%AC%29" target="_blank" rel="noopener">اطلب العرض</a></article><article class="pk hot" data-tilt data-spot><span class="tag">وفّروا مع بعض</span><div class="eb">TWO COLLEAGUES</div><h3>عرض الزميلين</h3>
 <div class="pr"><b data-n="1400">1,400</b><span>ج</span><em>لكل مدرس</em></div><div class="off">وفّر 600 ج لكل واحد</div>
 <ul><li>10 تصميمات لكل واحد فيكم</li><li>بدل 2,000 ج للواحد (10 × 200)</li><li>كل مدرس بهوية صفحته</li></ul><p class="nt">اتنين مدرسين يبدأوا مع بعض.</p><a class="btn sm" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%B2%D9%85%D9%8A%D9%84%D9%8A%D9%86%20%281%2C400%20%D8%AC%29" target="_blank" rel="noopener">اطلب العرض</a></article><article class="pk" data-tilt data-spot><div class="eb">REFERRAL</div><h3>رشّح زميل</h3>
 <div class="pr"><b style="font-size:34px">هدية</b></div><div class="off">تصميم بـ 200 ج</div>
@@ -1084,7 +1084,7 @@ if(P||hasMap){
   b.dataset.n=d;b.textContent=F(d);
   var cnt=$('.cnt b',card),pp=$('.pp',card);
   if(cnt&&pp){var c=+cnt.textContent,suf=/للغلاف/.test(pp.textContent)?'للغلاف':(/للصورة/.test(pp.textContent)?'للصورة':'للتصميم');pp.textContent=Math.round(d/c)+' ج '+suf}
-  var off=$('.off',card);if(off&&P){off.textContent='خصم '+PCT+'% لمدة محدودة';off.classList.add('promo')}
+  var off=$('.off',card);if(off&&P){off.textContent='خصم '+PCT+'%';off.classList.add('promo')}
   else if(off&&!P){off.style.display='none'}});
  var re=/([\d,]{3,})\s*(ج|جنيه)(?![\u0621-\u064A])/g;
  textNodes().forEach(function(t){var p=t.parentNode;if(!p||skip[p.tagName]||p.closest('.fo,.off,#qpv,.pp,.pr,select,#ld,.pb,#pbar'))return;
@@ -1108,7 +1108,7 @@ if(P){var pill=$('#top .pill');if(pill)pill.parentNode.insertBefore(blk(),pill.n
  bar=document.createElement('div');bar.id='pbar';bar.innerHTML=(pr.ribbon||'🔥 خصم <b>{p}</b> على كل الباقات · ينتهي بعد').replace(/\{p\}/g,PCT+'%')+' <span class="tm" data-tm>--:--:--</span> <a href="#/pricing">الأسعار</a>';timer=1}
 else if(an.on&&an.text){bar=document.createElement('div');bar.id='pbar';var a=document.createElement('span');a.textContent=an.text;bar.appendChild(a);if(an.link){var l=document.createElement('a');l.href=an.link;l.textContent=an.linkText||'اعرف أكتر';l.target='_blank';bar.appendChild(l)}}
 if(bar){document.body.appendChild(bar);document.body.classList.add('hasp')}
-if(timer){function tick(){var d=window.__PE-Date.now();if(d<=0){location.reload();return}var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);var z=function(x){return (x<10?'0':'')+x};
+if(timer){function tick(){var d=window.__PE-Date.now();if(d<=0){location.reload();return}if(d>864e5){$$('[data-tm]').forEach(function(e){e.style.display='none'});return}var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);var z=function(x){return (x<10?'0':'')+x};
  $$('[data-tm]').forEach(function(e){e.textContent=z(h)+':'+z(m)+':'+z(s)})}tick();setInterval(tick,1000)}
 })();
 </script>
