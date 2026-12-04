@@ -275,6 +275,7 @@ aside{gap:2px!important}aside .tab{padding:8px 12px;font-size:14px}
   <div class="grp" data-g="0">الموقع<span>⌄</span></div>
   <button class="tab on" data-t="home" data-g="0"><i>📊</i>نظرة عامة</button>
   <button class="tab" data-t="analytics" data-g="0"><i>📈</i>التحليلات</button>
+  <button class="tab" data-t="visitors" data-g="0"><i>🚶</i>الزوار</button>
   <button class="tab" data-t="orders" data-g="0"><i>🧾</i>الطلبات</button>
   <button class="tab" data-t="promo" data-g="0"><i>🔥</i>العروض والعداد</button>
   <button class="tab" data-t="prices" data-g="0"><i>💰</i>الأسعار والباقات</button>
@@ -791,6 +792,30 @@ V.analytics=function(m){var o=getOrders(),n=S.range,now=Date.now(),inR=o.filter(
  '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>هدف الشهر</h3><div class="row" style="justify-content:space-between;margin-bottom:8px"><span>'+fmt(mr)+' ج</span><span style="color:var(--mut)">من '+fmt(g)+' ج · '+gp+'%</span></div><div class="prog"><div style="width:'+gp+'%"></div></div><div class="row" style="margin-top:14px"><input id="gl" type="number" min="0" value="'+g+'" style="max-width:160px"><button class="btn sec sm" id="gls">حفظ الهدف</button></div></div>'+
  '<div class="card"><h3>زيارات الموقع</h3>'+(t?'<div class="grid g2"><div class="stat"><div class="n">'+fmt(t.count)+'</div><div class="l">زيارة (14 يوم)</div></div><div class="stat"><div class="n">'+fmt(t.uniques)+'</div><div class="l">زائر مختلف</div></div></div><div class="sub" style="margin:12px 0 0">معدل تحويل الزوار لطلبات: '+(t.uniques?(Math.round(o.filter(function(x){return now-x.at<14*864e5}).length/t.uniques*1000)/10):0)+'%</div>':'<div class="sub" style="margin:0">أرقام الزيارات من GitHub محتاجة صلاحية Administration (Read) على المفتاح. التحليلات اللي فوق شغالة من طلباتك.</div>')+'</div></div>'));
  $$('[data-r]',m).forEach(function(b){b.onclick=function(){S.range=+b.dataset.r;render()}});$('#gls',m).onclick=function(){localStorage.setItem('rs_goal',String(+$('#gl',m).value||0));toast('اتحفظ الهدف ✅');render()}};
+
+
+/* ---------- visitors (studio-track worker) ---------- */
+var TRACK='https://studio-track.yllyylyl577.workers.dev';
+function loadVisitors(){var n=S.vrange||14;fetch(TRACK+'/stats?days='+n,{headers:{'Authorization':'Bearer '+S.tk}}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){j._n=n;j._t=Date.now();S.vstats=j;S.ve='';if(S.tab==='visitors')render()}).catch(function(e){S.ve='مش قادر أوصل لسيرفر الزيارات دلوقتي ('+e.message+').';if(S.tab==='visitors')render()})}
+V.visitors=function(m){var n=S.vrange||14,st=S.vstats;
+ if(!st||st._n!==n||Date.now()-st._t>6e4){loadVisitors();if(!st||st._n!==n){m.appendChild(h(head('الزوار والزيارات','بيحمّل الأرقام...')+'<div class="sub">⏳ ثانية واحدة...</div>'));return}}
+ var t=st.totals,conv=t.uniques?Math.round(t.acted/t.uniques*100):0;
+ var pgr=Object.keys(st.pages).map(function(k){return [k,st.pages[k],st.pages[k]+' زيارة']}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);
+ var srr=Object.keys(st.src).map(function(k){return [k,st.src[k],st.src[k]+' زيارة']}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);
+ var dvr=[['📱 موبايل',st.dev.m,st.dev.m+' زيارة'],['💻 كمبيوتر',st.dev.d,st.dev.d+' زيارة']];
+ var ctr=Object.keys(st.ctry).map(function(k){return [k,st.ctry[k],st.ctry[k]+' زيارة']}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+ var nr=[['🆕 زائر جديد',t.newV,t.newV+''],['🔁 رجع تاني',t.retV,t.retV+'']];
+ m.appendChild(h(head('الزوار والزيارات','مين دخل الموقع وجاي منين، ومين كلّمنا على واتساب أو ملأ فورم الطلب. الأرقام دي حقيقية من سيرفر التتبع اللي اتركب على الموقع — مش تقديرات.')+
+ (S.ve?'<div class="msg err">'+esc(S.ve)+'</div>':'')+
+ '<div class="row" style="margin-bottom:16px">'+[[1,'اليوم'],[7,'آخر ٧ أيام'],[14,'آخر ١٤ يوم'],[30,'آخر ٣٠ يوم']].map(function(x){return '<button class="chip'+(n===x[0]?' on':'')+'" data-vr="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ '<div class="grid g4"><div class="card stat"><div class="n">'+fmt(t.views)+'</div><div class="l">زيارة للموقع</div></div><div class="card stat"><div class="n">'+fmt(t.uniques)+'</div><div class="l">زائر مختلف</div></div><div class="card stat"><div class="n">'+fmt(t.wa)+'</div><div class="l">دوس واتساب · '+fmt(t.waU)+' زائر</div></div><div class="card stat"><div class="n">'+fmt(t.form)+'</div><div class="l">ملأ فورم الطلب · '+fmt(t.formU)+' زائر</div></div></div>'+
+ '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>جداد ولا رجعين؟</h3>'+hbars(nr,'#244FFF')+'</div><div class="card"><h3>مين اتفاعل ومين ساب</h3><div class="grid g2"><div class="stat"><div class="n">'+fmt(t.acted)+'</div><div class="l">زائر عمل حاجة (واتساب/فورم)</div></div><div class="stat"><div class="n">'+fmt(t.uniques-t.acted)+'</div><div class="l">زائر شاف وساب من غير ما يعمل حاجة</div></div></div><div class="prog" style="margin-top:10px"><div style="width:'+conv+'%"></div></div><div class="sub" style="margin:8px 0 0">'+conv+'% من الزوار اتفاعلوا معانا.</div></div></div>'+
+ '<div class="card" style="margin-top:16px"><h3>الزيارات اليومية</h3>'+bars(st.days.map(function(x){return x.views}),st.days.map(function(x){return x.d.slice(5)}),'#244FFF')+'</div>'+
+ '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>أكتر صفحات اتشافت</h3>'+hbars(pgr,'#00c2ff')+'</div><div class="card"><h3>الزوار جايين منين</h3>'+hbars(srr,'#7a4dff')+'</div></div>'+
+ '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>الجهاز</h3>'+hbars(dvr,'#244FFF')+'</div><div class="card"><h3>البلد</h3>'+hbars(ctr,'#00c2ff')+'</div></div>'+
+ '<div class="card" style="margin-top:16px"><h3>آخر الزيارات (النهارده وإمبارح)</h3>'+(st.log.length?'<table><tr><th>الوقت</th><th>الصفحة</th><th>المصدر</th><th>الجهاز</th><th>الزائر</th><th>عمل إيه</th></tr>'+st.log.map(function(x){return '<tr><td>'+x.t+'</td><td title="'+esc(x.p)+'">'+esc(x.p.length>34?x.p.slice(0,34)+'…':x.p)+'</td><td>'+esc(x.r)+'</td><td>'+(x.d==='m'?'📱':'💻')+'</td><td>'+(x.nw?'🆕 جديد':'🔁 راجع')+' <span style="color:var(--mut);font-size:11px">#'+x.v+'</span></td><td>'+(x.e==='wa'?'💬 دوس واتساب':x.e==='form'?'📝 ملأ الفورم':'👀 شاف بس')+'</td></tr>'}).join('')+'</table>':'<div class="sub" style="margin:0">لسه مفيش زيارات متسجلة النهارده.</div>')+'</div>'+
+ '<div class="card" style="margin-top:16px;border-right:3px solid var(--acc,#244FFF)"><h3>إيه اللي نعرفه وإيه اللي لأ</h3><div class="sub" style="margin:0;line-height:1.9">✅ نعرف: عدد الزيارات والزوار، الصفحات اللي اتشافت، المصدر (فيسبوك/جوجل/مباشر)، نوع الجهاز، الوقت، ومين دوس واتساب أو ملأ الفورم.<br>❌ مش نعرف: اسم الزائر أو رقمه وهو لسه بيتفرج — الزائر مجهول لحد ما يكلّمنا بنفسه. اللي يملأ الفورم أو يكلّمنا واتساب بياناته بتظهر في الطلبات.<br>ℹ️ "زائر مختلف" بيعتمد على المتصفح — لو حد مسح بيانات متصفحه هيتحسب كزائر جديد.</div></div>'));
+ $$('[data-vr]',m).forEach(function(b){b.onclick=function(){S.vrange=+b.dataset.vr;loadVisitors();render()}})}
 
 /* ---------- home ---------- */
 V.home=function(m){var p=S.cfg.promo,live=promoLive(),o=getOrders(),t=S.traffic&&S.traffic.views;var rem='';if(live){var d=Date.parse(p.endsAt)-Date.now();rem=Math.floor(d/3600000)+' ساعة و '+Math.floor(d%3600000/60000)+' دقيقة'}
