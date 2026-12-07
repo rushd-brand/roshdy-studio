@@ -3,69 +3,131 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roshdy Toons — استوديو رشدى</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23244FFF'/%3E%3Cpath d='M24 48V18h14a8 8 0 0 1 0 16H24m10 0 10 14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#060D2E;--deep:#0A1450;--blue:#123BDA;--bright:#244FFF;--ink:#081028;--cream:#F6EEDF;--coffee:#6B4326;--gold:#C58D56;--line:rgba(140,170,255,.22)}
+:root{--navy:#060D2E;--deep:#0A1450;--blue:#123BDA;--bright:#244FFF;--ink:#081028;--cream:#F6EEDF;--gold:#C58D56;--line:rgba(140,170,255,.18)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;font-family:"Readex Pro","Segoe UI",Tahoma,sans-serif;background:var(--navy);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
-/* ---------- sky: studio dusk + design grid ---------- */
-.sky{position:fixed;inset:0;background:
- radial-gradient(80% 60% at 78% 88%, rgba(36,79,255,.55), transparent 60%),
- radial-gradient(70% 50% at 12% 92%, rgba(18,59,218,.45), transparent 65%),
- linear-gradient(#05091F 0%, #0A1450 42%, #123BDA 78%, #2A4BFF 100%);
- transition:filter 1.6s}
-.grid{position:fixed;inset:0;opacity:.5;transition:opacity 1.6s;
+/* ---------- wall ---------- */
+.wall{position:fixed;inset:0;transition:filter 1.6s;background:
+ radial-gradient(70% 55% at 14% 6%, rgba(36,79,255,.34), transparent 62%),
+ radial-gradient(60% 50% at 88% 14%, rgba(120,80,255,.24), transparent 62%),
+ radial-gradient(90% 60% at 50% 110%, rgba(18,59,218,.35), transparent 65%),
+ linear-gradient(#050A20 0%, #0A1450 58%, #101E63 100%)}
+.grid{position:fixed;inset:0;opacity:.45;transition:opacity 1.6s;
  background:
-  repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 72px),
-  repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 72px);
- mask-image:radial-gradient(75% 70% at 50% 55%, #000 30%, transparent 100%);
- -webkit-mask-image:radial-gradient(75% 70% at 50% 55%, #000 30%, transparent 100%)}
-.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 80% at 50% 45%, transparent 45%, rgba(3,6,20,.55) 100%)}
-.stars{position:fixed;inset:0 0 34% 0;opacity:0;transition:opacity 1.6s;background-image:
+  repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 74px),
+  repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 74px);
+ mask-image:radial-gradient(80% 75% at 50% 50%, #000 35%, transparent 100%);
+ -webkit-mask-image:radial-gradient(80% 75% at 50% 50%, #000 35%, transparent 100%)}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(95% 85% at 50% 45%, transparent 40%, rgba(3,6,20,.6) 100%)}
+.stars{position:fixed;inset:0 0 40% 0;opacity:0;transition:opacity 1.6s;background-image:
  radial-gradient(2px 2px at 8% 20%,#fff,#0000),radial-gradient(3px 3px at 22% 55%,#fff,#0000),
  radial-gradient(2px 2px at 37% 15%,#fff,#0000),radial-gradient(3px 3px at 52% 40%,#fff,#0000),
  radial-gradient(2px 2px at 66% 22%,#fff,#0000),radial-gradient(3px 3px at 78% 60%,#fff,#0000),
- radial-gradient(2px 2px at 90% 30%,#fff,#0000),radial-gradient(2px 2px at 46% 8%,#fff,#0000)}
-/* ---------- floating design sheets (his work in the sky) ---------- */
-.sheet{position:fixed;width:13vw;min-width:86px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
- background:linear-gradient(160deg,#fff,#E7EEFF);box-shadow:0 18px 40px rgba(3,8,30,.45),inset 0 0 0 1px rgba(255,255,255,.8);
- animation:drift linear infinite;direction:ltr;opacity:.9;transform:rotate(-6deg)}
-.sheet .bar{height:22%;background:linear-gradient(90deg,var(--blue),var(--bright))}
-.sheet .l{height:6%;border-radius:9px;background:#C9D6FF;margin:9% 10% 0}
-.sheet .l.s{width:52%}
-.sheet .blk{position:absolute;right:10%;bottom:10%;width:34%;height:24%;border-radius:8px;background:#DCE6FF}
-.sheet .dot{position:absolute;left:10%;bottom:11%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#B9CBFF)}
-@keyframes drift{from{transform:translateX(-24vw) rotate(-6deg)}to{transform:translateX(124vw) rotate(6deg)}}
-/* ---------- lamp (sun slot) ---------- */
-.lamp{position:fixed;right:7vw;top:0;width:9vh;transition:transform 1s;animation:sway 5s ease-in-out infinite alternate;z-index:1}
-.lamp .cord{width:2px;height:7vh;margin:0 auto;background:linear-gradient(#3A4A85,#8FA6E6)}
-.lamp .shade{width:9vh;height:5vh;background:linear-gradient(#1B2A63,#0E1840);border-radius:50% 50% 8px 8px;position:relative;box-shadow:0 6px 0 rgba(197,141,86,.25) inset}
-.lamp .bulb{width:3vh;height:3vh;border-radius:50%;margin:-1.4vh auto 0;background:radial-gradient(circle at 40% 35%,#FFF7E2,#FFD79A);box-shadow:0 0 6vh 2.4vh rgba(255,214,150,.35)}
-.lamp .cone{position:absolute;left:50%;top:5vh;width:34vh;height:26vh;margin-left:-17vh;background:linear-gradient(#FFD79A33,transparent 70%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(6px);opacity:.75}
-@keyframes sway{to{transform:rotate(4deg)}}
-/* ---------- floor: drafting table grid ---------- */
-.floor{position:fixed;left:-25%;right:-25%;bottom:0;height:22vh;transform:perspective(520px) rotateX(58deg);transform-origin:bottom center;
+ radial-gradient(2px 2px at 90% 30%,#fff,#0000)}
+.disco{position:fixed;left:50%;top:-100vw;width:200vw;height:200vw;margin-left:-100vw;border-radius:50%;opacity:0;transition:opacity 1s;mix-blend-mode:soft-light;pointer-events:none;z-index:2;
+ background:conic-gradient(#244FFF,#00D0FF,#7C95FF,#123BDA,#00D0FF,#244FFF);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.dance .disco{opacity:.5}body.dance .wall{filter:saturate(1.3) brightness(1.12)}body.dance .grid{opacity:.72}
+body.calm .wall{filter:brightness(.42) saturate(.75)}body.calm .stars{opacity:1}body.calm .grid{opacity:.2}
+body.calm .neon{filter:brightness(.55)}body.calm .screen{filter:brightness(.45)}
+/* ---------- neon sign ---------- */
+.neon{position:fixed;left:4.5vw;top:9vh;z-index:2;direction:ltr;line-height:1;transition:filter 1.6s}
+.neon .r{font-weight:700;font-size:clamp(38px,5.6vw,86px);color:#F2F6FF;letter-spacing:-.06em;
+ text-shadow:0 0 4px #CFDCFF,0 0 16px #6C8BFF,0 0 40px #244FFF,0 0 80px #123BDA}
+.neon .t{margin-top:.15em;font-size:clamp(10px,1.35vw,22px);letter-spacing:.3em;font-weight:600;color:#E4EBFF;
+ text-shadow:0 0 6px #7C95FF,0 0 20px #244FFF}
+.neon .u{height:2px;margin-top:.55em;background:linear-gradient(90deg,transparent,#7C95FF 20%,#CFDCFF 50%,#7C95FF 80%,transparent);filter:blur(.4px)}
+/* ---------- wall monitor ---------- */
+.screen{position:fixed;left:29vw;top:14vh;width:18vh;aspect-ratio:16/10;border-radius:12px;z-index:2;transition:filter 1.6s;
+ background:linear-gradient(160deg,#0C1738,#05091E);border:2px solid #2C3A72;overflow:hidden;
+ box-shadow:0 18px 40px rgba(3,8,30,.55),0 0 40px rgba(36,79,255,.3),inset 0 0 30px rgba(36,79,255,.25);
+ display:flex;align-items:center;justify-content:center}
+.screen .r{font-weight:700;font-size:6.4vh;color:#8FA6FF;text-shadow:0 0 14px #244FFF;direction:ltr;letter-spacing:-.05em}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.screen .st{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-size:clamp(5px,.5vw,8px);letter-spacing:.24em;color:#7C95FF;direction:ltr}
+/* ---------- goals board ---------- */
+.board{position:fixed;right:4.5vw;top:12vh;width:23vw;max-width:300px;z-index:2;transform:rotate(-1.5deg);direction:ltr;
+ background:linear-gradient(170deg,#FBF6E9,#EFE6D2);border-radius:10px;padding:2.2vh 1.4vw;color:#1B2440;
+ box-shadow:0 18px 40px rgba(3,8,30,.5)}
+.board h4{font-size:clamp(9px,1vw,15px);letter-spacing:.06em;font-weight:700;margin-bottom:.55em;color:#0E1A3C}
+.board div{font-size:clamp(7px,.78vw,12px);line-height:1.75;font-weight:600;color:#26314F;display:flex;gap:.5em;align-items:baseline}
+.board div b{color:#123BDA;font-weight:700}
+/* ---------- sticky note ---------- */
+.note{position:fixed;left:4.5vw;top:34vh;width:16vw;max-width:230px;z-index:2;transform:rotate(-3deg);direction:rtl;
+ background:linear-gradient(165deg,#FFF3C9,#F3DFA0);color:#3B2F12;border-radius:3px;padding:1.6vh 1vw;
+ font-size:clamp(8px,.82vw,13px);font-weight:700;line-height:1.7;box-shadow:0 14px 28px rgba(3,8,30,.45)}
+.note::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-26px;width:52px;height:16px;background:rgba(255,255,255,.35);transform:rotate(-2deg)}
+/* ---------- pinned design cards ---------- */
+.pin{position:fixed;z-index:2;width:9vw;min-width:64px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#fff,#E7EEFF);
+ box-shadow:0 14px 30px rgba(3,8,30,.45)}
+.pin .bar{height:30%;background:linear-gradient(90deg,var(--blue),var(--bright))}
+.pin .l{height:7%;border-radius:6px;background:#C9D6FF;margin:10% 10% 0}
+.pin .l.s{width:55%}
+.pin::after{content:"";position:absolute;top:-6px;left:50%;margin-left:-16px;width:32px;height:12px;background:rgba(255,255,255,.3);transform:rotate(2deg)}
+.pin.a{left:22vw;top:33vh;transform:rotate(-4deg)}
+.pin.b{left:34vw;top:41vh;width:7.5vw;transform:rotate(3deg)}
+/* ---------- desk ---------- */
+.desk{position:fixed;left:-2vw;right:-2vw;bottom:18.2vh;height:2.6vh;z-index:2;
+ background:linear-gradient(#22335F,#0A1230);border-top:2px solid #5C7BFF;
+ box-shadow:0 10px 30px rgba(3,8,30,.6),0 -10px 30px rgba(76,107,255,.25);transition:filter 1.6s}
+body.calm .desk{filter:brightness(.55)}
+/* ---------- back desk props (sit on the desk) ---------- */
+.props{position:fixed;left:0;right:0;bottom:20.9vh;height:17vh;z-index:2;pointer-events:none}
+.props>*{position:absolute;bottom:0}
+.stack{display:flex;flex-direction:column;gap:2px}
+.book{display:flex;align-items:center;justify-content:flex-start;overflow:hidden;width:100%;padding:0 .45vw;height:2.4vh;min-height:11px;border-radius:3px;font-size:clamp(6px,.55vw,10px);font-weight:600;color:#fff;
+ box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap}
+.book.ar{color:#FFF6E2;font-size:clamp(6px,.6vw,11px)}
+.en{left:1vw;width:11vw;max-width:150px}
+.ar1{left:13.5vw;width:10vw;max-width:140px}
+.brandbooks{left:52vw;width:11vw;max-width:150px}
+.mug{left:39vw;width:6vh;height:6.6vh;border-radius:4px 4px 6px 6px;background:linear-gradient(160deg,#1A2547,#0B1128);border:2px solid #2C3A72;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(3,8,30,.5)}
+.mug b{font-size:2.6vh;font-weight:700;color:#EAF1FF;direction:ltr}
+.mug::before{content:"";position:absolute;top:-.5vh;left:0;right:0;height:1vh;border-radius:50%;background:#3A4A85}
+.mug::after{content:"";position:absolute;right:-1.5vh;top:1.8vh;width:1.7vh;height:3.2vh;border:2px solid #3A4A85;border-left:0;border-radius:0 99px 99px 0}
+.shaker{left:69vw;width:4.4vh;height:9vh;border-radius:99px 99px 8px 8px;background:linear-gradient(160deg,#16203F,#080D22);border:2px solid #2C3A72;
+ display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 22px rgba(3,8,30,.5)}
+.shaker span{font-size:clamp(4px,.42vw,7px);letter-spacing:.08em;font-weight:700;color:#DCE6FF;line-height:1.3;direction:ltr;padding:0 2px}
+.dumb{left:76vw;width:10vh;height:5vh;display:flex;align-items:center;justify-content:center}
+.dumb i{display:block;width:1.8vh;height:2.6vh;background:#0B1128;border-radius:3px}
+.dumb s{display:block;flex:1;height:.9vh;background:#2C3A72;text-decoration:none}
+.kaaba{left:88vw;width:7vh;height:7vh;border-radius:3px 3px 6px 6px;background:linear-gradient(160deg,#141821,#07090F);border:1px solid #3A3F52;
+ display:flex;align-items:flex-start;justify-content:center;box-shadow:0 10px 22px rgba(3,8,30,.5)}
+.kaaba::before{content:"";width:100%;height:22%;background:linear-gradient(180deg,#C58D56,#8E6236);margin-top:26%}
+.bag{left:27vw;width:7vh;height:8.4vh;border-radius:8px 8px 10px 10px;background:linear-gradient(160deg,#131B36,#080C1C);border:2px solid #2C3A72;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(3,8,30,.5)}
+.bag b{font-size:2.6vh;color:#8FA6FF;font-weight:700;direction:ltr}
+.bag::before{content:"";position:absolute;top:-1.2vh;left:26%;width:48%;height:1.6vh;border:2px solid #2C3A72;border-bottom:0;border-radius:99px 99px 0 0}
+.bag::after{content:"";position:absolute;inset:1.8vh 1.1vh 1.6vh;border-radius:7px;border:1.5px solid rgba(140,170,255,.22)}
+/* ---------- floor ---------- */
+.floor{position:fixed;left:-25%;right:-25%;bottom:0;height:20vh;transform:perspective(520px) rotateX(58deg);transform-origin:bottom center;
  background:
   repeating-linear-gradient(90deg, rgba(150,185,255,.5) 0 1px, transparent 1px 7%),
   repeating-linear-gradient(0deg, rgba(150,185,255,.34) 0 1px, transparent 1px 12%),
   linear-gradient(#0C1850,#04081C);
  border-top:2px solid #4C6BFF;box-shadow:0 -14px 40px rgba(76,107,255,.35);transition:filter 1.6s}
 body.calm .floor{filter:brightness(.55)}
+.stageglow{position:fixed;left:50%;bottom:0;width:120vw;height:46vh;transform:translateX(-50%);pointer-events:none;z-index:1;
+ background:radial-gradient(50% 100% at 50% 100%, rgba(70,110,255,.3), transparent 70%)}
+.wm{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);font-weight:700;font-size:56vh;line-height:1;color:#fff;opacity:.022;pointer-events:none;z-index:0;letter-spacing:-.04em}
 /* ---------- characters ---------- */
 #stage{position:fixed;inset:0;direction:ltr;z-index:5}
 .ch{position:absolute;left:0;top:0;cursor:grab;will-change:transform}
 .ch:active{cursor:grabbing}
 .ch svg{width:100%;display:block;overflow:visible}
 .body{transform-origin:50% 100%}
+.glyph{transform-box:fill-box;transform-origin:center}
 .sh{position:absolute;left:12%;width:76%;bottom:-3%;height:7%;background:rgba(0,0,0,.34);border-radius:50%;filter:blur(2px)}
-.bub{position:absolute;bottom:100%;left:50%;margin-bottom:8px;transform:translateX(-50%) scale(.6);transform-origin:50% 110%;opacity:0;transition:.2s cubic-bezier(.2,1.6,.4,1);direction:rtl;text-align:center;
+.bub{position:absolute;bottom:100%;left:50%;margin-bottom:8px;--dx:0px;transform:translateX(calc(-50% + var(--dx))) scale(.6);transform-origin:50% 110%;opacity:0;transition:.2s cubic-bezier(.2,1.6,.4,1);direction:rtl;text-align:center;
  white-space:normal;max-width:min(58vw,340px);width:max-content;
  background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:.5em .9em;font-weight:700;font-size:clamp(12px,1.35vw,22px);line-height:1.45;
  box-shadow:5px 5px 0 var(--ink);z-index:9}
 .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink)}
-.bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.bub.on{opacity:1;transform:translateX(calc(-50% + var(--dx))) scale(1)}
 .cl{display:none}.armL,.armR{transition:transform .3s}
 .walk .armL{animation:swL .5s ease-in-out infinite alternate}.walk .armR{animation:swR .5s ease-in-out infinite alternate}
 @keyframes swL{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}@keyframes swR{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
@@ -76,27 +138,14 @@ body.calm .floor{filter:brightness(.55)}
 .mouth{transform-origin:70px 80px}.talk .mouth{animation:yap .22s ease-in-out infinite alternate}@keyframes yap{to{transform:scaleY(.4)}}
 .held svg{animation:dangle .35s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes dangle{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .rec{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.15}}
-/* steam over his cup */
 .steam{animation:rise 2.6s ease-in-out infinite;transform-origin:50% 100%}
 .steam:nth-child(2){animation-delay:.7s}.steam:nth-child(3){animation-delay:1.4s}
 @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.8)}35%{opacity:.85}100%{opacity:0;transform:translateY(-14px) scale(1.25)}}
-/* ---------- floating studio props ---------- */
-.glyph{transform-box:fill-box;transform-origin:center}
-.swatch{position:fixed;left:5vw;top:42vh;display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);animation:float 12s ease-in-out infinite alternate;z-index:1;transform:rotate(-8deg);box-shadow:0 14px 30px rgba(3,8,30,.4)}
-.swatch i{display:block;width:34px;height:20px;border-radius:6px}
-.stageglow{position:fixed;left:50%;bottom:0;width:120vw;height:46vh;transform:translateX(-50%);pointer-events:none;z-index:0;
- background:radial-gradient(50% 100% at 50% 100%, rgba(70,110,255,.35), transparent 70%)}
-@keyframes float{to{transform:translateY(-3.2vh) rotate(9deg)}}
-.note{position:fixed;left:19vw;top:15vh;width:11vh;min-width:82px;aspect-ratio:1;background:linear-gradient(160deg,#FFF8DE,#F0DFB0);border-radius:5px;
- box-shadow:0 14px 28px rgba(3,8,30,.45);transform:rotate(-7deg);display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;
- font-family:"Readex Pro",sans-serif;font-weight:700;font-size:clamp(9px,.8vw,12px);line-height:1.45;color:#5B4A1E;direction:ltr;animation:float 14s ease-in-out infinite alternate;z-index:1}
-.note s{opacity:.55}
-.wm{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);font-family:"Readex Pro",sans-serif;font-weight:700;font-size:58vh;line-height:1;color:#fff;opacity:.028;pointer-events:none;z-index:0;letter-spacing:-.04em}
 /* ---------- HUD ---------- */
 #brand{position:fixed;right:2.2vw;top:3vh;direction:ltr;text-align:right;z-index:20}
 #brand b{display:block;font-weight:700;letter-spacing:.28em;font-size:clamp(11px,1.05vw,17px);color:#fff}
 #brand span{display:block;font-size:clamp(8px,.72vw,11px);letter-spacing:.34em;color:#9FB4FF;margin-top:.35em}
-#brand i{display:block;font-style:normal;font-family:"Baloo Bhaijaan 2","Readex Pro",sans-serif;font-size:clamp(12px,1.15vw,18px);color:#C9D6FF;margin-top:.15em}
+#brand i{display:block;font-style:normal;font-size:clamp(12px,1.15vw,18px);color:#C9D6FF;margin-top:.15em}
 #revs{position:fixed;left:2.2vw;top:3vh;z-index:20;direction:rtl;background:rgba(8,16,40,.55);border:1px solid rgba(140,170,255,.35);backdrop-filter:blur(8px);
  border-radius:99px;padding:.45em 1em;font-size:clamp(11px,1vw,15px);font-weight:600;color:#DCE6FF;cursor:pointer;transition:.2s}
 #revs:hover{background:rgba(18,59,218,.6);border-color:#7C95FF}
@@ -110,46 +159,87 @@ body.calm .floor{filter:brightness(.55)}
 #dock .mic.on{background:linear-gradient(180deg,#FFB84D,#E08A1E);color:#20130A;border-color:transparent}
 #hint{position:fixed;left:50%;top:2.6vh;transform:translateX(-50%);color:#C9D6FF;font-size:clamp(9px,.78vw,12px);opacity:.9;transition:opacity 1s;text-align:center;direction:rtl;z-index:20;
  background:rgba(8,16,40,.5);border:1px solid rgba(140,170,255,.25);backdrop-filter:blur(8px);border-radius:99px;padding:5px 14px;white-space:nowrap;line-height:1.5;max-height:3em;overflow:hidden}
-#toast{position:fixed;left:50%;top:11vh;transform:translate(-50%,-10px) scale(.96);background:var(--cream);color:var(--ink);font-weight:700;
+#toast{position:fixed;left:50%;bottom:11vh;transform:translate(-50%,10px) scale(.96);background:var(--cream);color:var(--ink);font-weight:700;
  border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:18px;padding:.55em 1.1em;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:clamp(12px,1.1vw,17px);text-align:center;max-width:80vw}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
-/* ---------- dance / calm looks ---------- */
-.disco{position:fixed;left:50%;top:-100vw;width:200vw;height:200vw;margin-left:-100vw;border-radius:50%;opacity:0;transition:opacity 1s;mix-blend-mode:soft-light;pointer-events:none;z-index:2;
- background:conic-gradient(#244FFF,#00D0FF,#7C95FF,#123BDA,#00D0FF,#244FFF);animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-body.dance .disco{opacity:.5}body.dance .sky{filter:saturate(1.35) brightness(1.12)}body.dance .grid{opacity:.75}
-body.dance .lamp .bulb{box-shadow:0 0 9vh 3vh rgba(140,216,255,.5)}
-body.calm .sky{filter:brightness(.42) saturate(.75)}
-body.calm .stars{opacity:1}body.calm .grid{opacity:.22}
-body.calm .lamp .bulb{box-shadow:0 0 3vh 1vh rgba(255,214,150,.35)}
-body.calm .sheet{opacity:.45;filter:saturate(.6) brightness(.8)}
-body.calm .sun{opacity:.6}
-body.dance .lamp .bulb{background:radial-gradient(circle at 40% 35%,#fff,#8FD8FF)}
+@media (max-width:900px){
+ .board,.pin,.bag,.shaker,.dumb,.kaaba,.brandbooks,.ar1{display:none}
+ .screen{left:auto;right:5vw;top:10vh;width:20vw;min-width:70px}
+ .note{left:5vw;top:34vh;width:34vw}
+ .en{left:2vw;width:26vw;max-width:120px}
+ .mug{left:auto;right:6vw;width:5.4vh;height:6vh}
+ .props{bottom:20.6vh}
+}
 @media (max-width:640px){
  #dock button{padding:.42em .62em;font-size:11px;line-height:1.5}
  #dock{gap:.2em;bottom:1.4vh;padding:.35em}
  #hint{display:none}
- .swatch{left:4vw;top:30vh;transform:rotate(-8deg) scale(.8)}
- .note{left:auto;right:6vw;top:20vh;width:9vh;min-width:66px}
- .sheet{width:24vw}
  #brand{top:1.8vh;right:auto;left:4vw;text-align:left}
  #brand b{font-size:10px;letter-spacing:.18em}#brand span{font-size:6.5px;letter-spacing:.2em}#brand i{font-size:11px}
  #revs{left:auto;right:4vw;top:1.8vh;font-size:11px;padding:4px 10px;line-height:1.4}
- .wm{font-size:54vh}
+ .wm{font-size:52vh}
  .bub{font-size:12px;max-width:70vw}
+ .neon{top:9.5vh;left:5vw}.neon .r{font-size:30px}.neon .t{font-size:7px;letter-spacing:.2em}
+ .screen{top:9.5vh;right:4vw;width:24vw}
+ .note{top:26vh;left:4vw;width:38vw;font-size:9px;padding:7px}
+ .desk{display:none}
+ .props{bottom:auto;height:0}
+ .en{position:fixed;left:5vw;bottom:50vh;width:42vw;max-width:170px}
+ .en .book{height:2.1vh;min-height:10px;font-size:7px}
+ .mug{display:none}
 }
 </style></head><body>
-<div class="sky"></div><div class="grid"></div><div class="stars"></div><div class="disco"></div><div class="vig"></div>
+<div class="wall"></div><div class="grid"></div><div class="stars"></div><div class="disco"></div><div class="vig"></div>
 
-<div class="lamp" id="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div><div class="cone"></div></div>
+<!-- نيون رشدي ستوديو -->
+<div class="neon"><div class="r">R</div><div class="t">ROSHDY STUDIO</div><div class="u"></div></div>
 
-<!-- his work, floating in the studio air -->
-<div class="sheet" style="top:12vh;animation-duration:78s;animation-delay:-24s"><div class="bar"></div><div class="l"></div><div class="l s"></div><div class="blk"></div></div>
-<div class="sheet" style="top:26vh;width:10vw;animation-duration:104s;animation-delay:-66s"><div class="bar" style="background:linear-gradient(90deg,#0A1450,#123BDA)"></div><div class="l"></div><div class="l"></div><div class="l s"></div><div class="dot"></div></div>
-<div class="sheet" style="top:38vh;width:11vw;animation-duration:88s;animation-delay:-8s"><div class="bar" style="height:44%;background:radial-gradient(circle at 30% 30%,#fff,#B9CBFF)"></div><div class="l s"></div><div class="l"></div></div>
+<!-- شاشة على الحيطة -->
+<div class="screen"><div class="r">R</div><div class="st">BEYOND THE FRAME</div></div>
 
-<div class="note" aria-hidden="true">final-<s>final</s>.pdf</div>
-<div class="swatch" aria-hidden="true"><i style="background:#060D2E"></i><i style="background:#123BDA"></i><i style="background:#244FFF"></i><i style="background:#C58D75"></i></div>
+<!-- بورد الأهداف -->
+<div class="board">
+  <h4>My Goals</h4>
+  <div><b>✓</b> Grow Roshdy Studio</div>
+  <div><b>✓</b> Help Teachers</div>
+  <div><b>✓</b> Travel for Umrah</div>
+  <div><b>✓</b> Be the Best Version</div>
+</div>
+
+<!-- ستيكي نوت -->
+<div class="note">مش بنصمم بوستات…<br>بنبني صورة تليق بالمدرس.</div>
+
+<!-- شغل مثبّت على الحيطة -->
+<div class="pin a"><div class="bar"></div><div class="l"></div><div class="l s"></div></div>
+<div class="pin b"><div class="bar" style="height:46%;background:radial-gradient(circle at 32% 30%,#fff,#B9CBFF)"></div><div class="l s"></div><div class="l"></div></div>
+
+<!-- مكتب ورا: كتب وكوبايات -->
+<div class="desk"></div>
+<div class="props">
+  <div class="stack en">
+    <div class="book" style="background:#123BDA">Graphic Design</div>
+    <div class="book" style="background:#0E1A3C">Marketing</div>
+    <div class="book" style="background:#244FFF">Business</div>
+    <div class="book" style="background:#1B2A63">Video Editing</div>
+    <div class="book" style="background:#0A1450">Self Development</div>
+  </div>
+  <div class="stack ar1">
+    <div class="book ar" style="background:#1B3A6B">فنون جميلة</div>
+    <div class="book ar" style="background:#0E2FA8">فنون تطبيقية</div>
+    <div class="book ar" style="background:#16224A">تربية فنية</div>
+    <div class="book ar" style="background:#22346B">فني صناعي</div>
+  </div>
+  <div class="stack brandbooks">
+    <div class="book" style="background:#0F2B4D">Omrety</div>
+    <div class="book ar" style="background:#4A3418">رشد</div>
+    <div class="book" style="background:#1A1F3A">Free Art</div>
+  </div>
+  <div class="bag"><b>R</b></div>
+  <div class="mug"><b>R</b></div>
+  <div class="shaker"><span>NO<br>EXCUSES</span></div>
+  <div class="dumb"><i></i><s></s><i></i></div>
+  <div class="kaaba"></div>
+</div>
 
 <div class="wm">R</div><div class="stageglow"></div><div class="floor"></div><div id="stage"></div>
 
@@ -167,42 +257,46 @@ body.dance .lamp .bulb{background:radial-gradient(circle at 40% 35%,#fff,#8FD8FF
 const $=q=>document.querySelector(q),st=$('#stage'),R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0];
 let W=innerWidth,H=innerHeight,mode='auto',cur='normal',pend='normal',pendT=0,spd=1,T=0,L=0,mx=-999,my=-999;
 const S='<svg viewBox="%V" stroke="#081028" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">';
-const SK='#E2A874',NV='#0E2FA8',BL='#123BDA',BR='#244FFF',CR='#F6EEDF';
+const SK='#E2A874',NV='#0E1A3C',BL='#123BDA',BR='#244FFF',CR='#F6EEDF';
 const DEFS=[
 /* ---------- محمد ---------- */
 {id:'mohamed',k:.215,lane:.05,sp:.085,name:'محمد',L:[
-["الكلاينت: «عاوزينه النهارده» 😅","فاضل تعديل واحد بس… رقم ٢٧","قهوتي فين؟! ☕","ده Brief ولا مسرحية؟!","اللوجو ده أنا اللي عاملُه على فكرة 😎","أنا مصمم داخلي… وبعمل سوشيال ميديا 😂","فاينل-فاينل-فاينل-أخير.pdf","شاي ولا قهوة؟ الاتنين 🤝","دخلت فنون تطبيقية عشان أرسم، بقيت برد على واتساب","شغّال من ٢٠٢٣ ومفيش نومة كاملة 😌","ممكن نكبّر اللوجو شوية؟ لا طبعاً 😂","الفكرة مش في البرنامج، الفكرة في عيني","الديدلاين بكرة… وأنا لسه بفكر في الفونت","ده فيلم ولا موك أب؟"],
-["يلا يا معلم! 🕺","انسى الديدلاين وارقص 😂","الله على الإيقاع ده!","دي لقطة تتصور! 📸","أنا برقص أحسن مني مفيش"],
-["ششش… بنشتغل 🤍","تركيز… البريف محتاج هدوء","آخر تعديل وبعدين أنام","اسمع بس… الفكرة جاية","هدوء، أنا بفكر في اللوجو"]],
-svg:S.replace('%V','0 0 140 200')+`
-<g fill="#1A2450"><rect x="50" y="150" width="16" height="30" rx="7"/><rect x="74" y="150" width="16" height="30" rx="7"/></g>
-<g fill="#fff"><ellipse cx="57" cy="184" rx="13" ry="7"/><ellipse cx="83" cy="184" rx="13" ry="7"/></g>
-<g class="armL" style="transform-origin:31px 112px"><rect x="22" y="106" width="18" height="44" rx="9" fill="${NV}"/><circle cx="31" cy="154" r="9" fill="${SK}"/></g>
-<g class="armR" style="transform-origin:109px 112px"><rect x="100" y="106" width="18" height="44" rx="9" fill="${NV}"/><circle cx="109" cy="154" r="9" fill="${SK}"/>
- <path class="steam" d="M104 130q4-6 0-12" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
- <path class="steam" d="M109 128q4-6 0-12" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
- <path class="steam" d="M114 130q4-6 0-12" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
- <rect x="98" y="134" width="22" height="26" rx="6" fill="${CR}"/><ellipse cx="109" cy="135" rx="11" ry="4" fill="#6B4326"/>
- <path d="M120 140q9 5 0 12" fill="none" stroke-width="3"/></g>
+["الكلاينت: «عاوزينه النهارده» 😅","فاضل تعديل واحد بس… رقم ٢٧","قهوتي فين؟! ☕","ده Brief ولا مسرحية؟!","اللوجو ده أنا اللي عاملُه على فكرة 😎","مش بنصمم بوستات… بنبني صورة تليق بالمدرس","الكتب: Graphic Design و Marketing… والقهوة ☕","هدف +١٢ كجم… بعد ما أخلّص البريف 😂","No excuses… بس القهوة استثناء","عمرتي ورشد وفري آرت أكاديمي — تلاتة في دماغي","Travel for Umrah… بأذن الله 🕋","Be the Best Version… النهاردة كمان","فنون تطبيقية بنها… وبعمل سوشيال ميديا 😂","الديدلاين بكرة… وأنا لسه بفكر في الفونت","دخلت فنون تطبيقية عارسم، بقيت برد على واتساب"],
+["يلا يا معلم! 🕺","انسى الديدلاين وارقص 😂","الله على الإيقاع ده!","دي لقطة تتصور! 📸","No excuses… حتى في الرقص"],
+["ششش… بنشتغل 🤍","تركيز… البريف محتاج هدوء","آخر تعديل وبعدين أنام","هدوء، أنا بفكر في اللوجو","بص على بورد الأهداف وكمّل"]],
+svg:S.replace('%V','0 0 140 210')+`
+<g fill="#16224A"><rect x="50" y="152" width="16" height="30" rx="7"/><rect x="74" y="152" width="16" height="30" rx="7"/></g>
+<g fill="#F4F6FF"><ellipse cx="57" cy="184" rx="14" ry="7"/><ellipse cx="83" cy="184" rx="14" ry="7"/></g>
+<g fill="#0B1128"><ellipse cx="57" cy="188" rx="14" ry="3.2"/><ellipse cx="83" cy="188" rx="14" ry="3.2"/></g>
+<g class="armL" style="transform-origin:31px 112px"><rect x="22" y="106" width="18" height="44" rx="9" fill="${NV}"/><circle cx="31" cy="152" r="9" fill="${SK}"/></g>
+<g class="armR" style="transform-origin:109px 112px">
+ <rect x="100" y="106" width="18" height="44" rx="9" fill="${NV}"/>
+ <rect x="94" y="118" width="34" height="34" rx="10" fill="${BR}"/>
+ <g class="glyph"><path d="M103 145v-18h8a5 5 0 0 1 0 10h-8m6 0l7 8" fill="none" stroke="#fff" stroke-width="4.4"/></g>
+ <circle cx="109" cy="150" r="8.6" fill="${SK}"/></g>
 <rect x="62" y="90" width="16" height="16" fill="${SK}"/>
-<rect x="36" y="102" width="68" height="58" rx="22" fill="${BL}"/>
-<g class="glyph"><path d="M58 148v-26h13a7 7 0 0 1 0 14H58m9 0l10 12" fill="none" stroke="#fff" stroke-width="6"/></g>
-<rect x="42" y="102" width="12" height="18" rx="6" fill="#fff" opacity=".22" stroke="none"/>
-<circle cx="34" cy="62" r="7" fill="${SK}"/><circle cx="106" cy="62" r="7" fill="${SK}"/>
-<ellipse cx="70" cy="56" rx="36" ry="38" fill="${SK}"/>
-<g fill="#15151C" stroke="none"><circle cx="42" cy="28" r="13"/><circle cx="56" cy="19" r="14"/><circle cx="72" cy="16" r="15"/><circle cx="88" cy="19" r="14"/><circle cx="100" cy="30" r="13"/><circle cx="34" cy="44" r="9"/><circle cx="106" cy="44" r="9"/><path d="M36 46Q38 26 70 24Q102 26 104 46Q90 34 70 34Q50 34 36 46Z"/></g>
-<path d="M46 40Q55 35 64 40M76 40Q85 35 94 40" fill="none" stroke-width="3.5"/>
-<g class="ew" fill="#fff" stroke-width="2"><ellipse cx="55" cy="58" rx="9" ry="8"/><ellipse cx="85" cy="58" rx="9" ry="8"/></g>
-<circle class="pu" data-l="3.5" cx="55" cy="58" r="4.2" fill="#081028" stroke="none"/><circle class="pu" data-l="3.5" cx="85" cy="58" r="4.2" fill="#081028" stroke="none"/>
-<path class="cl" d="M47 60Q55 67 63 60M77 60Q85 67 93 60" fill="none" stroke-width="3"/>
-<g fill="rgba(18,59,218,.16)" stroke-width="2.6"><rect x="42" y="47" width="26" height="22" rx="9"/><rect x="72" y="47" width="26" height="22" rx="9"/></g>
-<path d="M68 56Q70 53 72 56M42 55l-7-1M98 55l7-1M48 53l6-3" fill="none" stroke-width="2.4"/>
-<path d="M70 62Q75 70 68 72" fill="none" stroke-width="2"/>
-<g fill="#FF8FA3" stroke="none" opacity=".5"><ellipse cx="46" cy="78" rx="6" ry="4"/><ellipse cx="94" cy="78" rx="6" ry="4"/></g>
-<g class="mouth"><path d="M52 79Q70 104 88 79Q70 84 52 79Z" fill="#6B1E2B"/><path d="M55 80Q70 86 85 80L84 84Q70 90 56 84Z" fill="#fff" stroke="none"/></g></svg>`},
+<rect x="34" y="100" width="72" height="62" rx="24" fill="${NV}"/>
+<path d="M50 104Q70 93 90 104Q82 115 70 115Q58 115 50 104Z" fill="#182A5C"/>
+<path d="M62 112v13M78 112v13" stroke="#C9D6FF" stroke-width="2.2" fill="none"/>
+<g class="glyph"><path d="M58 147v-26h13a7 7 0 0 1 0 14H58m9 0l10 12" fill="none" stroke="#fff" stroke-width="6"/></g>
+<circle cx="36" cy="60" r="7" fill="${SK}"/><circle cx="104" cy="60" r="7" fill="${SK}"/>
+<ellipse cx="70" cy="56" rx="34" ry="36" fill="${SK}"/>
+<path d="M35 48Q33 16 70 14Q107 16 105 48Q100 34 70 32Q40 34 35 48Z" fill="#15151C"/>
+<g fill="#15151C"><circle cx="42" cy="26" r="8"/><circle cx="54" cy="18" r="9"/><circle cx="68" cy="14" r="9.5"/><circle cx="82" cy="17" r="9"/><circle cx="95" cy="25" r="8"/><circle cx="102" cy="36" r="7"/><circle cx="38" cy="37" r="7"/></g>
+<ellipse cx="37" cy="47" rx="4.5" ry="7" fill="#15151C"/><ellipse cx="103" cy="47" rx="4.5" ry="7" fill="#15151C"/>
+<path d="M46 41Q55 37 64 41M76 41Q85 37 94 41" fill="none" stroke-width="3.2"/>
+<g class="ew" fill="#fff" stroke-width="2"><ellipse cx="54" cy="58" rx="8" ry="7"/><ellipse cx="86" cy="58" rx="8" ry="7"/></g>
+<circle class="pu" data-l="3.2" cx="54" cy="58" r="3.9" fill="#081028" stroke="none"/><circle class="pu" data-l="3.2" cx="86" cy="58" r="3.9" fill="#081028" stroke="none"/>
+<path class="cl" d="M47 60Q54 66 61 60M79 60Q86 66 93 60" fill="none" stroke-width="3"/>
+<g fill="rgba(150,110,220,.34)" stroke="none"><rect x="41" y="47" width="27" height="23" rx="10"/><rect x="72" y="47" width="27" height="23" rx="10"/></g>
+<g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.6"><rect x="41" y="47" width="27" height="23" rx="10"/><rect x="72" y="47" width="27" height="23" rx="10"/></g>
+<path d="M68 56q2-3 4 0M41 55l-6-2M99 55l6-2" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.2"/>
+<path d="M46 52l9-3M77 52l9-3" stroke="rgba(255,255,255,.5)" stroke-width="2.4" fill="none"/>
+<g fill="#FF8FA3" stroke="none" opacity=".45"><ellipse cx="45" cy="78" rx="6" ry="4"/><ellipse cx="95" cy="78" rx="6" ry="4"/></g>
+<g class="mouth"><path d="M50 80Q70 107 90 80Q70 87 50 80Z" fill="#5E1B26"/><path d="M53 81Q70 88 87 81L86 85.5Q70 92 54 85.5Z" fill="#fff" stroke="none"/></g></svg>`},
 /* ---------- مكعب آر (ماسكوت الاستوديو) ---------- */
 {id:'cube',k:.165,lane:.11,sp:.06,name:'آر',L:[
-["أنا آر… لوجو رشدي ستوديو 💙","متدوسش عليا… بتوجع! 😅","الحرف ده بيتعمل بحب","أنا مكعب بس قلبي دايرة","أنا اللي في البروفايل على فكرة","بيوند ذا فريم! ✨","أنا لسه بكبر، حاسب"],
+["أنا آر… لوجو رشدي ستوديو 💙","متدوسش عليا… بتوجع! 😅","أنا على الشاشة وعلى الشنطة وعلى الكوباية","أنا مكعب بس قلبي دايرة","أنا اللي في البروفايل على فكرة","بيوند ذا فريم! ✨","أنا لسه بكبر، حاسب"],
 ["بلف بلف! 🌀","أنا مكعب وبرقص أحسن منكم!","دوّخنا يا باشا!"],
 ["…😌","هادي هادي","بنسمع 🤍"]],
 svg:S.replace('%V','-8 -26 136 178')+`
@@ -239,7 +333,7 @@ svg:S.replace('%V','0 0 76 84')+`
 <g fill="#081028"><rect x="20" y="62" width="7" height="14" rx="3"/><rect x="49" y="62" width="7" height="14" rx="3"/></g>
 <g fill="#fff"><ellipse cx="23" cy="77" rx="7" ry="4"/><ellipse cx="52" cy="77" rx="7" ry="4"/></g>
 <path d="M14 34h48l-6 30a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7Z" fill="${CR}"/>
-<path d="M18 40h40" stroke="none" fill="${BL}" opacity=".9"/><rect x="18" y="40" width="40" height="7" fill="${BL}" stroke="none"/>
+<rect x="18" y="40" width="40" height="7" fill="${BL}" stroke="none"/>
 <ellipse cx="38" cy="34" rx="24" ry="7" fill="#6B4326"/>
 <path d="M62 40q12 6 0 16" fill="none" stroke-width="4"/>
 <g class="ew" fill="#fff" stroke-width="2"><circle cx="30" cy="52" r="5"/><circle cx="46" cy="52" r="5"/></g>
@@ -251,15 +345,20 @@ svg:S.replace('%V','0 0 76 84')+`
 ];
 const REV=["تاني؟! ده رقم ٢٨ خلاص 😭","طيب… التعديل ده على حساب مين؟","أنا قلت فاينل خلاص، مش فاهم","ماشي، بس ده آخر واحد (مش آخر واحد)"];
 const A={lvl:0,be:0,pulse:0,beat:false,beatN:0,lb:0,snd:-9,met:0,beats:[]};
-const chars=DEFS.map((d,i)=>{const el=document.createElement('div');el.className='ch';el.style.zIndex=Math.round(100-d.lane*100);
+const DEFSX=innerWidth<620?DEFS.filter(d=>d.id!=='cup'):DEFS;
+const chars=DEFSX.map((d,i)=>{const el=document.createElement('div');el.className='ch';el.style.zIndex=Math.round(100-d.lane*100);
  el.innerHTML=`<div class="bub"></div><div class="sh"></div><div class="body">${d.svg}</div>`;st.appendChild(el);
  return{...d,el,i,body:el.querySelector('.body'),bub:el.querySelector('.bub'),sh:el.querySelector('.sh'),
   pu:[...el.querySelectorAll('.pu,.pc')],fl:el.querySelector('.fl'),glyph:el.querySelector('.glyph'),
   x:R(.08,.85)*W,dir:Math.random()<.5?1:-1,pause:R(0,2),air:0,vy:0,walk:true,drag:false,re:0,rt:0,fv:0,lh:-9,bt:0,moved:0,ox:0,oy:0,over:false}});
-function size(){W=innerWidth;H=innerHeight;const sc=W<620?Math.min(1,W*.34/(H*.215)):1;chars.forEach(c=>c.el.style.width=Math.max(38,H*c.k*sc)+'px')}size();addEventListener('resize',size);
+function size(){W=innerWidth;H=innerHeight;const sc=W<620?Math.min(1,W*.32/(H*.215)):1;chars.forEach(c=>c.el.style.width=Math.max(38,H*c.k*sc)+'px')}size();addEventListener('resize',size);
 chars.forEach((c,i)=>c.x=W*(i+1)/(chars.length+1)-c.el.offsetWidth/2);
-const gyOf=c=>H*(1-c.lane)-c.el.offsetHeight-(W<620?52:46)*(1-c.lane*.5);
-function speak(c,m){const arr=c.L[(m||cur)==='dance'?1:(m||cur)==='calm'?2:0];c.bub.textContent=P(arr);c.bub.classList.add('on');c.el.classList.add('talk');
+const gyOf=c=>H*(1-c.lane)-c.el.offsetHeight-(W<620?66:46)*(1-c.lane*.5);
+function speak(c,m){const arr=c.L[(m||cur)==='dance'?1:(m||cur)==='calm'?2:0];c.bub.textContent=P(arr);
+ const bw=c.bub.offsetWidth,bx=c.x+c.el.offsetWidth/2;let dx=0;
+ if(bx-bw/2<10)dx=10-(bx-bw/2);if(bx+bw/2>W-10)dx=(W-10)-(bx+bw/2);
+ c.bub.style.setProperty('--dx',Math.round(dx)+'px');
+ c.bub.classList.add('on');c.el.classList.add('talk');
  clearTimeout(c.bt);c.bt=setTimeout(()=>{c.bub.classList.remove('on');c.el.classList.remove('talk')},2800)}
 const BAD={normal:'☕ عادي',dance:'🕺 رقص',calm:'🎧 تركيز'};
 function setCur(m){cur=m;pend=m;document.body.className=m;
