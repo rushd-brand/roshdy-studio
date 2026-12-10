@@ -59,6 +59,9 @@
   document.getElementById("allNum").textContent = pad(WORKS.length);
 
   /* ---------- loader ---------- */
+  setTimeout(function () {
+    if (!document.body.classList.contains("loaded")) document.body.classList.add("loaded");
+  }, 2600);
   window.addEventListener("load", function () {
     setTimeout(function () {
       var l = document.getElementById("loader");
