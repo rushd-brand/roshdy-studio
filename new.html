@@ -1337,7 +1337,8 @@ html.js .rv.in{opacity:1;transform:none}
       totalVal.textContent=fmt(c.final)+" ج";
       totalBase.textContent=c.base>c.final?fmt(c.base)+" ج قبل الخصم":"";
     }
-    var msg="أهلاً، معاك "+(nameIn.value.trim()||"...")+" من صفحة رشدي استوديو.\nعايز أطلب: "+c.label+
+    var nm=nameIn.value.trim();
+    var msg="أهلاً، "+(nm?"معاك "+nm+"، ":"")+"جاي من موقع رشدي استوديو.\nعايز أطلب: "+c.label+
             (c.final?"\nالسعر على الموقع: "+fmt(c.final)+" ج":"\nمحتاج عرض سعر")+"\nممكن نتفق على التفاصيل؟";
     waBtn.href=waLink(msg);
   }
@@ -1346,19 +1347,16 @@ html.js .rv.in{opacity:1;transform:none}
   nameIn.addEventListener("input",update);
   fillQty();
 
-  /* quick order links */
+  /* quick order links: point straight at WhatsApp */
   document.querySelectorAll("[data-order]").forEach(function(a){
-    a.addEventListener("click",function(){
-      var what=a.dataset.order;
-      a.setAttribute("href",waLink("أهلاً، معاك محمد من رشدي استوديو.\nعايز أطلب: "+what+"\nممكن نتفق على التفاصيل؟"));
-      a.setAttribute("target","_blank"); a.setAttribute("rel","noopener");
-    });
+    a.href=waLink("أهلاً، جاي من موقع رشدي استوديو.\nعايز أطلب: "+a.dataset.order+"\nممكن نتفق على التفاصيل؟");
+    a.target="_blank"; a.rel="noopener";
   });
 
   /* contact form -> whatsapp */
   document.getElementById("cform").addEventListener("submit",function(e){
     e.preventDefault();
-    var t="أهلاً، معاك محمد من رشدي استوديو.\n"+
+    var t="أهلاً، جاي من موقع رشدي استوديو.\n"+
       "الاسم: "+document.getElementById("c-name").value+"\n"+
       "المادة: "+document.getElementById("c-sub").value+"\n"+
       "الخدمة: "+document.getElementById("c-svc").value+"\n"+
