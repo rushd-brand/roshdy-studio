@@ -318,7 +318,7 @@ body.loaded .hero__title .line > span{transform:translateY(0)}
   line-height:.92;letter-spacing:-.02em;
 }
 .cta__dot{color:var(--blue)}
-.h2__dot,.cta__dot{display:inline-block;font-size:.68em;line-height:1;vertical-align:.06em;transform:translateY(.1em);margin-inline-start:.04em}
+.h2__dot,.cta__dot{display:inline-block;font-family:"Lama",sans-serif;font-size:.58em;line-height:1;vertical-align:baseline;margin-inline-start:-.16em;transform:translateY(.04em)}
 .cta__text{margin:48px 0 40px;max-width:44ch;font-size:15px;line-height:1.85;color:var(--muted)}
 .cta__links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-top:44px}
 .cta__links a{
