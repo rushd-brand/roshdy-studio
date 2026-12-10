@@ -379,9 +379,9 @@ body.loaded .hero__title .line > span{transform:translateY(0)}
   .hero__inner{max-width:100%}
   .hero__title{font-size:clamp(56px,17vw,90px)}
   .hero__lead{font-size:15px;max-width:100%}
-  .hero__cards{position:relative;inset:auto;height:190px;margin-top:44px;opacity:1}
-  .hcard--a{left:4%;bottom:0;width:38vw}
-  .hcard--b{left:44%;bottom:8%;width:44vw}
+  .hero__cards{position:relative;inset:auto;height:252px;margin-top:50px;opacity:1}
+  .hcard--a{left:4%;top:18%;bottom:auto;width:40vw}
+  .hcard--b{left:42%;top:0;bottom:auto;width:46vw}
   .hcard--c{display:none}
   .hero__foot{position:relative;margin-top:40px;padding:0;bottom:auto}
   .work__viewport{margin-top:32px}
