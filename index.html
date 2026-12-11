@@ -1283,6 +1283,7 @@ html.js .rv.in{opacity:1;transform:none}
   document.getElementById("lborder").addEventListener("click",function(){ close(); });
 
   /* order builder */
+  function priceOf(base,cur){ return (window.OFFER50 && window.OFFER50.on && base>0) ? Math.round(base/2) : cur; }
   var DATA={
     designs:{label:"تصميمات سوشيال ميديا",unit:"تصميم",opts:[[1,200,150],[2,380,285],[3,540,405],[5,850,640],[6,990,745],[10,1600,1200],[20,3000,2250],[30,4200,3150],[40,5200,3900]]},
     thumbs:{label:"صور مصغرة",unit:"صورة",opts:[[1,250,190],[2,360,270],[3,510,385],[5,800,600],[10,1450,1090]]},
@@ -1311,8 +1312,8 @@ html.js .rv.in{opacity:1;transform:none}
     if(DATA[v]){
       qtyWrap.style.display="";
       qty.innerHTML=DATA[v].opts.map(function(o){
-        var per=Math.round(o[2]/o[0]);
-        return '<option value="'+o[0]+'" data-base="'+o[1]+'" data-final="'+o[2]+'">'+o[0]+" "+DATA[v].unit+" — "+fmt(o[2])+" ج ("+per+" ج لل"+DATA[v].unit+")</option>";
+        var pv=priceOf(o[1],o[2]), per=Math.round(pv/o[0]);
+        return '<option value="'+o[0]+'" data-base="'+o[1]+'" data-final="'+o[2]+'">'+o[0]+" "+DATA[v].unit+" — "+fmt(pv)+" ج ("+per+" ج لل"+DATA[v].unit+")</option>";
       }).join("");
     } else {
       qtyWrap.style.display="none";
@@ -1324,10 +1325,10 @@ html.js .rv.in{opacity:1;transform:none}
     var v=svc.value;
     if(DATA[v]){
       var o=qty.options[qty.selectedIndex];
-      return {label:DATA[v].label+" — "+o.value+" "+DATA[v].unit, base:+o.dataset.base, final:+o.dataset.final};
+      return {label:DATA[v].label+" — "+o.value+" "+DATA[v].unit, base:+o.dataset.base, final:priceOf(+o.dataset.base,+o.dataset.final)};
     }
     var k=svc.options[svc.selectedIndex].dataset.key, f=FIXED[k];
-    return {label:f.label, base:f.base, final:f.final};
+    return {label:f.label, base:f.base, final:priceOf(f.base,f.final)};
   }
   function update(){
     var c=current();
@@ -1368,5 +1369,137 @@ html.js .rv.in{opacity:1;transform:none}
   });
 })();
 </script>
+<style>
+/* OFFER-50 banner */
+.ribbon.offer-bar{background:linear-gradient(90deg,#301504,#5e3b1f 45%,#885d3b 55%,#301504);color:#f7efe6;font-size:14.5px;font-weight:700;padding:11px 14px;letter-spacing:0}
+.ribbon.offer-bar b{color:#ffd6a5;font-size:16px}
+.offer-timer{display:inline-block;margin-inline-start:9px;background:#1d0c02;color:#ffd6a5;padding:3px 11px;border-radius:999px;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+@media(max-width:620px){.ribbon.offer-bar{font-size:12.5px;line-height:1.8;padding:9px 11px}.ribbon.offer-bar b{font-size:14px}.offer-timer{display:block;margin:6px auto 0;width:max-content}}
+</style>
+<script id="offer50">
+/* ============================ OFFER-50 START ============================
+   عرض الخصم ٥٠٪ لمدة يومين على موقع رشدي ستوديو.
+   كل أسعار العرض بتتحسب هنا من سعر القائمة، ومفيش أي سعر متغيّر في الـHTML.
+   الرجوع للأصل: امسح الكتلة دي كلها من OFFER-50 START لـ OFFER-50 END
+   (ومعاها سطر priceOf اللي في order builder بيرجع لطبيعته لوحده).
+   بعد وقت النهاية الكود بيقف لوحده والأسعار بترجع ٢٥٪ تلقائيًا.
+   ======================================================================== */
+(function(){
+  var END = Date.parse("2026-12-13T02:30:00+02:00");
+  if(!END || Date.now() >= END) return;      /* انتهى العرض: مفيش أي تغيير */
+  window.OFFER50 = {on:true, end:END};
+
+  function n(s){ var v=String(s).replace(/[^0-9]/g,""); return v?+v:0; }
+  function f(x){ return x.toLocaleString("en-US"); }
+  function half(x){ return Math.round(x/2); }
+
+  /* 1) سطر الخصم فوق: يتحول لبانر العرض + العداد */
+  var bar=document.querySelector(".ribbon");
+  if(bar){
+    bar.className="ribbon offer-bar";
+    bar.innerHTML='خصم <b>50%</b> على كل الخدمات والباقات — يومين بس · التصميم <b>100 ج</b> بدل 200 ج'+
+      '<span class="offer-timer" id="offerTimer">&#8987;</span>';
+    var tEl=document.getElementById("offerTimer");
+    var tick=function(){
+      var d=END-Date.now();
+      if(d<0){ bar.innerHTML='انتهى العرض · الأسعار رجعت زي ما كانت'; clearInterval(iv); return; }
+      var s=Math.floor(d/1000), dd=Math.floor(s/86400), hh=Math.floor(s%86400/3600),
+          mm=Math.floor(s%3600/60), ss=s%60, p=function(x){return (x<10?"0":"")+x;};
+      tEl.textContent="ينتهي خلال "+(dd>0? dd+" يوم و " : "")+p(hh)+":"+p(mm)+":"+p(ss);
+    };
+    tick(); var iv=setInterval(tick,1000);
+  }
+
+  /* 2) كروت الباقات: b = نص سعر القائمة، s = سعر القائمة */
+  document.querySelectorAll(".pkg-price").forEach(function(p){
+    var s=p.querySelector("s"), b=p.querySelector("b");
+    if(!s||!b) return;
+    var list=n(s.textContent); if(!list) return;
+    b.textContent=f(half(list));
+  });
+  document.querySelectorAll(".save").forEach(function(el){
+    var card=el.closest(".pkg-card")||el.closest(".offer-card"); if(!card) return;
+    var s=card.querySelector(".pkg-price s"); if(!s) return;
+    var list=n(s.textContent); if(!list) return;
+    el.textContent="توفير "+f(half(list))+" ج";
+  });
+
+  /* 3) صفوف الكمية: b و em ووفّر */
+  document.querySelectorAll(".qrow").forEach(function(row){
+    var s=row.querySelector(".val s"), b=row.querySelector(".val b"),
+        em=row.querySelector(".val em"), sm=row.querySelector(".qty small");
+    if(!s||!b) return;
+    var list=n(s.textContent); if(!list) return;
+    var off=half(list), curB=n(b.textContent), curPer=em?n(em.textContent):0;
+    var qty=(curB&&curPer)?Math.max(1,Math.round(curB/curPer)):1;
+    b.textContent=f(off)+" ج";
+    if(em&&curPer){
+      var m=em.textContent.split("لل");
+      em.textContent=Math.round(off/qty)+" ج لل"+(m[1]||"تصميم");
+    }
+    if(sm&&/وفّر/.test(sm.textContent)){
+      sm.textContent=sm.textContent.replace(/وفّر [0-9,]+ ج/,"وفّر "+f(list-off)+" ج");
+    }
+  });
+
+  /* 4) جدول مقارنة الباقات */
+  var pkgLists=[].map.call(document.querySelectorAll(".pkg-card .pkg-price s"),function(s){return n(s.textContent);});
+  var perDesign=[4,8,15,24,40];
+  document.querySelectorAll(".pkgcmp tbody tr").forEach(function(tr){
+    var head=tr.cells[0]?tr.cells[0].textContent:"";
+    if(head.indexOf("السعر الشهري")>-1){
+      pkgLists.forEach(function(list,i){ if(tr.cells[i+1]&&list) tr.cells[i+1].textContent=f(half(list))+" ج"; });
+    } else if(head.indexOf("سعر التصميم")>-1){
+      pkgLists.forEach(function(list,i){
+        if(tr.cells[i+1]&&list&&perDesign[i]) tr.cells[i+1].textContent=Math.round(half(list)/perDesign[i])+" ج";
+      });
+    }
+  });
+
+  /* 5) الشرائح (chips) */
+  var chipMap={150:100,190:125,525:350};
+  document.querySelectorAll(".chips .chip b").forEach(function(b){
+    var v=n(b.textContent); if(chipMap[v]) b.textContent=chipMap[v]+" ج";
+  });
+
+  /* 6) النصوص اللي فيها سعر (مطابقة نص كامل عشان مفيش لبس) */
+  var R=[
+    ["التصميم 150 جنيه بدل 200، والصورة المصغرة 190 جنيه بدل 250","التصميم 100 جنيه بدل 200، والصورة المصغرة 125 جنيه بدل 250"],
+    ["من 150 ج للتصميم الواحد لحد 98 ج","من 100 ج للتصميم الواحد لحد 65 ج"],
+    ["150 جنيه للتصميم بعد الخصم","100 جنيه للتصميم بعد الخصم"],
+    ["تصميم بـ 150 ج","تصميم بـ 100 ج"],
+    ["بدل 1,275 ج لو اشتريتهم لوحدهم (هوية 375 + 6 تصميمات × 150)","بدل 850 ج لو اشتريتهم لوحدهم (هوية 250 + 6 تصميمات × 100)"],
+    ["بدل 1,320 ج لو اشتريتهم لوحدهم (5 تصميمات × 150 + 3 صور × 190)","بدل 875 ج لو اشتريتهم لوحدهم (5 تصميمات × 100 + 3 صور × 125)"],
+    ["والسعر 190 ج للصورة ويقل مع الكمية","والسعر 125 ج للصورة ويقل مع الكمية"],
+    ["باقة شهرية على اختيارك من 525 ج","باقة شهرية على اختيارك من 350 ج"],
+    ["6 تصميمات بـ 1,010 ج","6 تصميمات بـ 675 ج"],
+    ["150 جنيه بعد خصم 25%، والصورة المصغرة 190 جنيه، وباقات شهرية من 525 جنيه","100 جنيه بعد خصم 50%، والصورة المصغرة 125 جنيه، وباقات شهرية من 350 جنيه"],
+    ["أسعار واضحة تبدأ من 150 جنيه للتصميم","أسعار واضحة تبدأ من 100 جنيه للتصميم"],
+    ["بعد خصم 25%","بعد خصم 50%"]
+  ];
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false), nodes=[], nd;
+  while(nd=walker.nextNode()) nodes.push(nd);
+  nodes.forEach(function(t){
+    if(t.parentNode&&t.parentNode.tagName==="SCRIPT") return;
+    var v=t.nodeValue;
+    for(var i=0;i<R.length;i++){ if(v.indexOf(R[i][0])>-1) v=v.split(R[i][0]).join(R[i][1]); }
+    if(v!==t.nodeValue) t.nodeValue=v;
+  });
+  /* ميتا الوصف */
+  ["description","og:description"].forEach(function(k){
+    var m=document.querySelector('meta[name="'+k+'"],meta[property="'+k+'"]');
+    if(!m) return; var c=m.getAttribute("content");
+    R.forEach(function(r){ c=c.split(r[0]).join(r[1]); });
+    c=c.replace("بعد خصم 25%","بعد خصم 50%");
+    m.setAttribute("content",c);
+  });
+
+  /* 7) حاسبة الطلب: تعيد الرسم بأسعار العرض */
+  var svc=document.getElementById("svc");
+  if(svc) svc.dispatchEvent(new Event("change"));
+})();
+/* ============================= OFFER-50 END ============================= */
+</script>
+
 </body>
 </html>
