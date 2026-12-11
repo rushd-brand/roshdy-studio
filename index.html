@@ -1283,7 +1283,13 @@ html.js .rv.in{opacity:1;transform:none}
   document.getElementById("lborder").addEventListener("click",function(){ close(); });
 
   /* order builder */
-  function priceOf(base,cur){ return (window.OFFER50 && window.OFFER50.on && base>0) ? Math.round(base/2) : cur; }
+  function priceOf(base,cur,units){
+    if(window.OFFER50 && window.OFFER50.on && base>0){
+      var discounted=Math.round(base/2);
+      return units>1?Math.max(discounted,units*80):discounted;
+    }
+    return cur;
+  }
   var DATA={
     designs:{label:"تصميمات سوشيال ميديا",unit:"تصميم",opts:[[1,200,150],[2,380,285],[3,540,405],[5,850,640],[6,990,745],[10,1600,1200],[20,3000,2250],[30,4200,3150],[40,5200,3900]]},
     thumbs:{label:"صور مصغرة",unit:"صورة",opts:[[1,250,190],[2,360,270],[3,510,385],[5,800,600],[10,1450,1090]]},
@@ -1312,7 +1318,7 @@ html.js .rv.in{opacity:1;transform:none}
     if(DATA[v]){
       qtyWrap.style.display="";
       qty.innerHTML=DATA[v].opts.map(function(o){
-        var pv=priceOf(o[1],o[2]), per=Math.round(pv/o[0]);
+        var pv=priceOf(o[1],o[2],o[0]), per=Math.round(pv/o[0]);
         return '<option value="'+o[0]+'" data-base="'+o[1]+'" data-final="'+o[2]+'">'+o[0]+" "+DATA[v].unit+" — "+fmt(pv)+" ج ("+per+" ج لل"+DATA[v].unit+")</option>";
       }).join("");
     } else {
@@ -1325,7 +1331,7 @@ html.js .rv.in{opacity:1;transform:none}
     var v=svc.value;
     if(DATA[v]){
       var o=qty.options[qty.selectedIndex];
-      return {label:DATA[v].label+" — "+o.value+" "+DATA[v].unit, base:+o.dataset.base, final:priceOf(+o.dataset.base,+o.dataset.final)};
+      return {label:DATA[v].label+" — "+o.value+" "+DATA[v].unit, base:+o.dataset.base, final:priceOf(+o.dataset.base,+o.dataset.final,+o.value)};
     }
     var k=svc.options[svc.selectedIndex].dataset.key, f=FIXED[k];
     return {label:f.label, base:f.base, final:priceOf(f.base,f.final)};
@@ -1430,8 +1436,10 @@ html.js .rv.in{opacity:1;transform:none}
         em=row.querySelector(".val em"), sm=row.querySelector(".qty small");
     if(!s||!b) return;
     var list=n(s.textContent); if(!list) return;
-    var off=half(list), curB=n(b.textContent), curPer=em?n(em.textContent):0;
+    var curB=n(b.textContent), curPer=em?n(em.textContent):0;
     var qty=(curB&&curPer)?Math.max(1,Math.round(curB/curPer)):1;
+    var off=half(list);
+    if(qty>1) off=Math.max(off,qty*80);
     b.textContent=f(off)+" ج";
     if(em&&curPer){
       var m=em.textContent.split("لل");
@@ -1465,7 +1473,7 @@ html.js .rv.in{opacity:1;transform:none}
   /* 6) النصوص اللي فيها سعر (مطابقة نص كامل عشان مفيش لبس) */
   var R=[
     ["التصميم 150 جنيه بدل 200، والصورة المصغرة 190 جنيه بدل 250","التصميم 100 جنيه بدل 200، والصورة المصغرة 125 جنيه بدل 250"],
-    ["من 150 ج للتصميم الواحد لحد 98 ج","من 100 ج للتصميم الواحد لحد 65 ج"],
+    ["من 150 ج للتصميم الواحد لحد 98 ج","من 100 ج للتصميم الواحد لحد 80 ج"],
     ["150 جنيه للتصميم بعد الخصم","100 جنيه للتصميم بعد الخصم"],
     ["تصميم بـ 150 ج","تصميم بـ 100 ج"],
     ["بدل 1,275 ج لو اشتريتهم لوحدهم (هوية 375 + 6 تصميمات × 150)","بدل 850 ج لو اشتريتهم لوحدهم (هوية 250 + 6 تصميمات × 100)"],
