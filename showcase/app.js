@@ -167,11 +167,20 @@
   }
   function pos() { return Math.abs(viewport.scrollLeft); }
 
+  /* الكارت الأقرب لنص الشاشة — أدق من قسمة مسافة السكرول لأن عرض الكروت مش واحد */
+  function nearest() {
+    var vr = viewport.getBoundingClientRect(), center = vr.left + vr.width / 2;
+    var best = 0, bestD = Infinity;
+    cards.forEach(function (c, i) {
+      var r = c.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - center);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+
   function sync() {
-    var st = stp();
-    var idx = Math.round(pos() / st);
-    idx = Math.max(0, Math.min(cards.length - 1, idx));
-    curNum.textContent = pad(idx + 1);
+    curNum.textContent = pad(nearest() + 1);
     var mx = maxScroll();
     var p = mx > 0 ? pos() / mx : 0;
     workBar.style.width = Math.max(6, p * 100) + "%";
@@ -182,13 +191,16 @@
 
   function goTo(i) {
     i = Math.max(0, Math.min(cards.length - 1, i));
-    viewport.scrollTo({ left: -i * stp(), behavior: reduce ? "auto" : "smooth" });
+    var vr = viewport.getBoundingClientRect();
+    var cr = cards[i].getBoundingClientRect();
+    var delta = (cr.left + cr.width / 2) - (vr.left + vr.width / 2);
+    viewport.scrollTo({ left: viewport.scrollLeft + delta, behavior: reduce ? "auto" : "smooth" });
   }
   document.getElementById("next").addEventListener("click", function () {
-    goTo(Math.round(pos() / stp()) + 1);
+    goTo(nearest() + 1);
   });
   document.getElementById("prev").addEventListener("click", function () {
-    goTo(Math.round(pos() / stp()) - 1);
+    goTo(nearest() - 1);
   });
 
   /* drag to scroll (desktop) */
@@ -209,7 +221,7 @@
     if (!down) return;
     down = false;
     viewport.classList.remove("dragging");
-    goTo(Math.round(pos() / stp()));
+    goTo(nearest());
   });
   track.addEventListener("click", function (e) {
     if (moved > 8) { e.preventDefault(); e.stopPropagation(); }
