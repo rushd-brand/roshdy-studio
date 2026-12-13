@@ -1412,6 +1412,16 @@ html.js .rv.in{opacity:1;transform:none}
   function half(x){ return Math.round(x/2); }
 
   /* 1) سطر الخصم فوق: يتحول لبانر العرض + العداد */
+  /* لما الوقت يخلص: الصفحة تعيد تحميل نفسها. الأسعار اللي اتحسبت وقت التحميل
+     (نص السعر) مش بتترجع لوحدها في تاب مفتوح، فإعادة التحميل هي اللي بترجّعها. */
+  var ended=false, iv=0;
+  function finish(){
+    if(ended) return;
+    ended=true;
+    if(iv) clearInterval(iv);
+    location.reload();
+  }
+
   var bar=document.querySelector(".ribbon");
   if(bar){
     bar.className="ribbon offer-bar";
@@ -1420,13 +1430,20 @@ html.js .rv.in{opacity:1;transform:none}
     var tEl=document.getElementById("offerTimer");
     var tick=function(){
       var d=END-Date.now();
-      if(d<0){ bar.innerHTML='انتهى العرض · الأسعار رجعت زي ما كانت'; clearInterval(iv); return; }
+      if(d<0){ finish(); return; }
       var s=Math.floor(d/1000), dd=Math.floor(s/86400), hh=Math.floor(s%86400/3600),
           mm=Math.floor(s%3600/60), ss=s%60, p=function(x){return (x<10?"0":"")+x;};
       tEl.textContent="ينتهي خلال "+(dd>0? dd+" يوم و " : "")+p(hh)+":"+p(mm)+":"+p(ss);
     };
-    tick(); var iv=setInterval(tick,1000);
+    tick(); iv=setInterval(tick,1000);
   }
+
+  /* تاب اتفتح قبل الانتهاء وفضل مفتوح: العدّاد ممكن يتوقف أو الصفحة ترجع من الكاش
+     من غير ما السكربت يشتغل تاني — فأول ما التاب يرجع للواجهة نتأكد من الوقت. */
+  function guard(){ if(Date.now()>=END) finish(); }
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) guard(); });
+  window.addEventListener("focus",guard);
+  window.addEventListener("pageshow",function(e){ if(e.persisted) guard(); });
 
   /* 2) كروت الباقات: b = نص سعر القائمة، s = سعر القائمة */
   document.querySelectorAll(".pkg-price").forEach(function(p){
