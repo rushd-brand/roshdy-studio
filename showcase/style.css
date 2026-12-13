@@ -250,6 +250,9 @@ body.loaded .hero__title .line > span{transform:translateY(0)}
   border:1px solid rgba(255,255,255,.08);
 }
 .card__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+/* عمل عريض (بانر 16:9): كارت أوسع بنفس إيقاع المعرض */
+.card--wide{flex:0 0 clamp(300px,42vw,600px)}
+.card--wide .card__img{aspect-ratio:16/9}
 .card:hover .card__img img{transform:scale(1.045)}
 .card__veil{
   position:absolute;inset:0;display:grid;place-items:center;
@@ -345,7 +348,7 @@ body.loaded .hero__title .line > span{transform:translateY(0)}
 .lb[hidden]{display:none}
 .lb__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px;max-height:100%}
 .lb__fig img{
-  max-height:min(76vh,900px);width:auto;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  max-height:min(76vh,900px);max-width:min(92vw,1700px);width:auto;border-radius:10px;border:1px solid rgba(255,255,255,.12);
   animation:lbin .55s var(--ease);
 }
 @keyframes lbin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
@@ -387,6 +390,7 @@ body.loaded .hero__title .line > span{transform:translateY(0)}
   .hero__foot{position:relative;margin-top:40px;padding:0;bottom:auto}
   .work__viewport{margin-top:32px}
   .card{flex-basis:78vw}
+  .card--wide{flex-basis:88vw}
   .stats__row{grid-template-columns:1fr;gap:30px}
   .services__list{grid-template-columns:1fr}
   .how__steps{grid-template-columns:1fr}

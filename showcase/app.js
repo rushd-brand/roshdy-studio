@@ -27,19 +27,23 @@
     { t: "هندسة — ٣ ثانوي", k: "بوست" },
     { t: "اللغة العربية — كتب التراث", k: "بوست" },
     { t: "المراجعة النهائية — ٣ إعدادي", k: "بوست" },
-    { t: "المراجعة النهائية — الملف الثالث", k: "غلاف" }
+    { t: "المراجعة النهائية — الملف الثالث", k: "غلاف" },
+    { t: "المراجعة النهائية — العناصر الانتقالية", k: "غلاف عريض", f: "works/p26.webp", wide: true },
+    { t: "ليه الوضع يخرج عن السيطرة", k: "بوستر", f: "works/p27.jpg" }
   ];
 
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  /* كل عمل له ملفه؛ الافتراضي pNN.webp زي الأول */
+  var srcOf = function (w, i) { return w.f || ("works/p" + pad(i + 1) + ".webp"); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- build the gallery ---------- */
   var track = document.getElementById("track");
   var frag = document.createDocumentFragment();
   WORKS.forEach(function (w, i) {
-    var src = "works/p" + pad(i + 1) + ".webp";
+    var src = srcOf(w, i);
     var el = document.createElement("button");
-    el.className = "card";
+    el.className = "card" + (w.wide ? " card--wide" : "");
     el.type = "button";
     el.setAttribute("role", "listitem");
     el.setAttribute("aria-label", "افتح تصميم: " + w.t);
@@ -219,7 +223,7 @@
 
   function paintLb(i) {
     current = (i + WORKS.length) % WORKS.length;
-    lbImg.src = "works/p" + pad(current + 1) + ".webp";
+    lbImg.src = srcOf(WORKS[current], current);
     lbImg.alt = WORKS[current].t;
     lbTitle.textContent = WORKS[current].t;
     lbKind.textContent = WORKS[current].k + " · " + pad(current + 1) + " / " + pad(WORKS.length);
