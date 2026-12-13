@@ -160,13 +160,15 @@
     if (cards.length < 2) return 0;
     return cards[1].offsetLeft - cards[0].offsetLeft;
   }
+  /* المعرض RTL، فـ step سالب؛ بنشتغل بالمسافة المطلقة عشان الأسهم والعداد يشتغلوا */
+  function stp() { return Math.abs(step()) || 1; }
   function maxScroll() {
     return Math.abs(viewport.scrollWidth - viewport.clientWidth);
   }
   function pos() { return Math.abs(viewport.scrollLeft); }
 
   function sync() {
-    var st = step() || 1;
+    var st = stp();
     var idx = Math.round(pos() / st);
     idx = Math.max(0, Math.min(cards.length - 1, idx));
     curNum.textContent = pad(idx + 1);
@@ -180,13 +182,13 @@
 
   function goTo(i) {
     i = Math.max(0, Math.min(cards.length - 1, i));
-    viewport.scrollTo({ left: -i * step(), behavior: reduce ? "auto" : "smooth" });
+    viewport.scrollTo({ left: -i * stp(), behavior: reduce ? "auto" : "smooth" });
   }
   document.getElementById("next").addEventListener("click", function () {
-    goTo(Math.round(pos() / (step() || 1)) + 1);
+    goTo(Math.round(pos() / stp()) + 1);
   });
   document.getElementById("prev").addEventListener("click", function () {
-    goTo(Math.round(pos() / (step() || 1)) - 1);
+    goTo(Math.round(pos() / stp()) - 1);
   });
 
   /* drag to scroll (desktop) */
@@ -207,8 +209,7 @@
     if (!down) return;
     down = false;
     viewport.classList.remove("dragging");
-    var st = step() || 1;
-    goTo(Math.round(pos() / st));
+    goTo(Math.round(pos() / stp()));
   });
   track.addEventListener("click", function (e) {
     if (moved > 8) { e.preventDefault(); e.stopPropagation(); }
