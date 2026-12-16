@@ -187,6 +187,8 @@ h1,h2,h3,p{margin:0}
 .card__num{font-family:var(--lat);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-inline-start:auto}
 .card.is-hidden{display:none}
 
+#works,#about,#contact{scroll-margin-top:78px}
+
 /* ---------- about ---------- */
 .about{padding:clamp(50px,8vw,110px) 0;border-block-start:1px solid var(--line);background:linear-gradient(180deg,rgba(10,20,80,.55),transparent)}
 .about__in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;gap:clamp(24px,4vw,54px);align-items:center}
