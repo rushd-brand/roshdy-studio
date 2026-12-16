@@ -304,6 +304,13 @@ body.loaded .feature{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
 @media(max-height:900px){.cue{display:none}}
+@media(min-width:920px) and (max-height:900px){
+  .hero{padding:112px 0 46px}
+  .display{font-size:clamp(48px,9.4vw,140px)}
+  .hero__sub{margin-top:16px;font-size:16px}
+  .hero__acts{margin-top:18px}
+  .hero__meta{margin-top:22px;padding-top:14px}
+}
 @media(max-width:919px){
   .hero{min-height:auto;padding:112px 0 40px}
   .hero__main{grid-template-columns:1fr}
