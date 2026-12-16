@@ -118,8 +118,13 @@ h1,h2,h3,p{margin:0}
 }
 .cue i{display:block;width:2px;height:32px;background:linear-gradient(#fff,transparent);animation:line 1.8s infinite}
 @keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:980px){
+@media(min-width:981px) and (max-width:1250px){
   .f2,.f4{display:none}
+  .f1{width:150px;inset-inline-end:1%}
+  .f3{width:156px;inset-inline-start:1%}
+}
+@media(max-width:980px){
+  .fl{display:none}
   .f1{width:112px;top:92px;inset-inline-end:-16px}
   .f3{width:118px;top:auto;bottom:118px;inset-inline-start:-18px}
   .hero{min-height:auto;padding:118px 20px 96px}
