@@ -309,8 +309,9 @@ section[id]{scroll-margin-top:76px}
   .hero__title{font-size:clamp(96px,9.4vw,148px)}
 }
 @media(max-width:599px){
-  .hero__card--a,.hero__card--c{display:none}
-  .hero__card--b{inset-inline-end:-9%;top:46%;width:34%}
+  .hero__card{display:none}
+  .filters{flex-wrap:wrap;overflow:visible;padding-bottom:6px}
+  .filter{padding:9px 13px;font-size:12.5px}
   .hero__foot{justify-content:center;text-align:center}
   .hero__cue{display:none}
   .lb__nav{display:none}

@@ -226,8 +226,8 @@
     if (cards[current]) cards[current].querySelector(".card__btn").focus();
   }
   document.getElementById("lbClose").addEventListener("click", closeLb);
-  document.getElementById("lbPrev").addEventListener("click", function () { paint(current + 1); });
-  document.getElementById("lbNext").addEventListener("click", function () { paint(current - 1); });
+  document.getElementById("lbPrev").addEventListener("click", function () { paint(current - 1); });
+  document.getElementById("lbNext").addEventListener("click", function () { paint(current + 1); });
   lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb__fig")) closeLb(); });
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
@@ -240,7 +240,7 @@
   lb.addEventListener("touchend", function (e) {
     if (touchX === null) return;
     var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 46) paint(dx > 0 ? current + 1 : current - 1);
+    if (Math.abs(dx) > 46) paint(dx > 0 ? current - 1 : current + 1);
     touchX = null;
   }, { passive: true });
 
