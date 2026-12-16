@@ -2,135 +2,145 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رشدي ستوديو | بورتفوليو</title>
-<meta name="description" content="رشدي ستوديو: تصميمات وهويات ومحتوى سوشيال ميديا لمدرسين الثانوي. من 2023.">
-<meta name="theme-color" content="#050B24">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رشدي ستوديو | بورتفوليو — تصميم بيليق بالمدرّس</title>
+<meta name="description" content="بورتفوليو رشدي ستوديو: ٢٩ تصميم حقيقي لمدرسين — بوستات، أغلفة، هوية. تصميم بيليق بالمدرّس، ومن ٢٠٢٣.">
+<meta name="theme-color" content="#29100b">
+<meta property="og:title" content="رشدي ستوديو | بورتفوليو">
+<meta property="og:description" content="٢٩ تصميم حقيقي لمدرسين. تصميم بيليق بالمدرّس.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rushd-brand.github.io/roshdy-studio/showcase/">
+<meta property="og:image" content="https://rushd-brand.github.io/roshdy-studio/showcase/works/p01.webp">
 <link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preload" href="fonts/tajarib-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/tajarib-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/lama-sb.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="preload" as="image" href="works/p01.webp">
+<link rel="preload" as="image" href="works/p09.webp">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <img src="logo.png" alt="" class="loader__mark">
+  <img src="logo.png" alt="" class="loader__mark" width="72" height="72">
+  <span class="loader__word">ROSHDY STUDIO</span>
   <span class="loader__bar"><i></i></span>
 </div>
 
 <header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="رشدي ستوديو">
-    <img src="logo.png" alt="رشدي ستوديو">
-    <span class="nav__word">ROSHDY<br>STUDIO</span>
+    <img src="logo.png" alt="رشدي ستوديو" width="40" height="40">
+    <span class="nav__word"><b>رشدي ستوديو</b><i>ROSHDY STUDIO</i></span>
   </a>
   <nav class="nav__links" aria-label="القائمة">
     <a href="#work">الشغل</a>
+    <a href="#about">مين إحنا</a>
+    <a href="#services">الخدمات</a>
+    <a href="#how">الطريقة</a>
+  </nav>
+  <button class="nav__burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  <a class="nav__cta" href="https://wa.me/201101090427" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 8.4c.3-.6.6-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.5.8 1.3 1.5 2.2 1.9.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.5.2.5.4v.5c0 .5-.2 1-.7 1.3-.5.3-1.2.5-2 .3-1.2-.3-2.4-.9-3.4-1.9-1-1-1.7-2.2-2-3.4-.2-.8 0-1.5.2-2Z" fill="currentColor"/></svg>
+    <span>واتساب</span>
+  </a>
+  <div class="mnav" id="mnav">
+    <a href="#work">الشغل</a>
+    <a href="#about">مين إحنا</a>
     <a href="#services">الخدمات</a>
     <a href="#how">الطريقة</a>
     <a href="#contact">تواصل</a>
-  </nav>
-  <a class="nav__cta" href="https://wa.me/201101090427" target="_blank" rel="noopener">
-    <span>واتساب</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-  </a>
+  </div>
 </header>
 
 <main>
 
   <section class="hero" id="top">
-    <div class="hero__bg" aria-hidden="true">
-      <div class="hero__grid"></div>
-      <div class="hero__glow"></div>
-      <div class="hero__r">R</div>
-    </div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__rings" aria-hidden="true"></div>
 
     <div class="hero__inner">
-      <p class="kicker"><i class="dot"></i>تصميمات سوشيال ميديا للمدرسين · من 2023</p>
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--onDark"><i></i>بورتفوليو · من ٢٠٢٣</p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span>رشدي</span></span>
+          <span class="hero__line"><span>ستوديو<i>.</i></span></span>
+        </h1>
+        <p class="hero__tag">تصميم بيليق بالمدرّس<span class="hero__tagDot">.</span></p>
+        <p class="hero__lead">بنصمم للمدرّس صفحته من أول صورة البروفايل لغلاف المراجعة. شغل يبان زي مستواه، ومفيش تصميم بينزل قبل ما تشوفه وتوافق عليه.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#work" data-cursor="big">
+            <span>شوف الشغل</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contact" data-cursor="big">اتكلم معانا</a>
+        </div>
+      </div>
 
-      <h1 class="hero__title">
-        <span class="line"><span>رشدي</span></span>
-        <span class="line"><span>ستوديو<i class="hero__dot">.</i></span></span>
-      </h1>
-
-      <p class="hero__lead">بنصمم للمدرس صفحته من أول صورة البروفايل لغلاف المراجعة. شغل يبان زي مستواه، ومفيش تصميم بينزل قبل ما تشوفه وتوافق عليه.</p>
-
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#work" data-cursor="big">
-          <span>شوف الشغل</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="btn btn--text" href="#contact" data-cursor="big">اتكلم معانا</a>
+      <div class="hero__media">
+        <figure class="hero__frame">
+          <img src="portrait.jpg" alt="محمد رشدي — رشدي ستوديو" width="1080" height="1350" loading="eager">
+        </figure>
+        <figure class="hero__card hero__card--a" data-depth="16"><img src="works/p09.webp" alt="" width="880" height="1100" loading="eager"></figure>
+        <figure class="hero__card hero__card--b" data-depth="30"><img src="works/p24.webp" alt="" width="880" height="1100" loading="lazy"></figure>
+        <figure class="hero__card hero__card--c" data-depth="24"><img src="works/p13.webp" alt="" width="880" height="1100" loading="lazy"></figure>
       </div>
     </div>
 
-    <figure class="hero__portrait">
-      <span class="hero__portraitFloat">
-        <img src="portrait.jpg" alt="محمد رشدي" width="1080" height="1080" loading="eager">
-      </span>
-    </figure>
-
-    <div class="hero__cards" aria-hidden="true">
-      <figure class="hcard hcard--a" data-depth="18"><img src="works/p09.webp" alt="" width="880" height="1100" loading="eager"></figure>
-      <figure class="hcard hcard--b" data-depth="34"><img src="works/p24.webp" alt="" width="880" height="1100" loading="eager"></figure>
-      <figure class="hcard hcard--c" data-depth="26"><img src="works/p13.webp" alt="" width="880" height="1100" loading="eager"></figure>
-    </div>
-
     <div class="hero__foot">
-      <span class="hero__cue"><i></i>انزل تشوف الشغل</span>
-      <span class="hero__tag">BEYOND THE FRAME</span>
+      <div class="hero__stats">
+        <div><b>29</b><span>تصميم في المعرض</span></div>
+        <div><b>2023</b><span>بدأنا مع المدرسين</span></div>
+        <div><b>100%</b><span>شغل لمدرسين</span></div>
+      </div>
+      <a class="hero__cue" href="#work"><i></i>انزل تشوف الشغل</a>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
-      <span>BEYOND THE FRAME</span><i></i><span>للمدرسين بس</span><i></i><span>تصميمات</span><i></i><span>هوية بصرية</span><i></i><span>أغلفة</span><i></i><span>محتوى شهري</span><i></i>
-      <span>BEYOND THE FRAME</span><i></i><span>للمدرسين بس</span><i></i><span>تصميمات</span><i></i><span>هوية بصرية</span><i></i><span>أغلفة</span><i></i><span>محتوى شهري</span><i></i>
+      <span>تصميمات</span><i></i><span>هوية بصرية</span><i></i><span>أغلفة مراجعات</span><i></i><span>محتوى شهري</span><i></i><span>للمدرسين بس</span><i></i>
+      <span>تصميمات</span><i></i><span>هوية بصرية</span><i></i><span>أغلفة مراجعات</span><i></i><span>محتوى شهري</span><i></i><span>للمدرسين بس</span><i></i>
     </div>
   </div>
 
   <section class="work" id="work">
     <div class="work__head">
-      <div>
-        <p class="kicker kicker--light"><i class="dot"></i>المعرض</p>
-        <h2 class="h2 reveal">الشغل<span class="h2__dot">.</span></h2>
+      <div class="work__intro">
+        <p class="eyebrow reveal"><i></i>المعرض</p>
+        <h2 class="h2 reveal">الشغل<span>.</span></h2>
       </div>
-      <div class="work__meta">
-        <p class="work__sub reveal">كل اللي في المعرض شغل حقيقي لمدرسين — اسحب لليسار وشوف، ودوس على أي تصميم يفتح لوحده.</p>
-        <div class="work__ctrl">
-          <button class="round" type="button" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-          <button class="round" type="button" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <span class="work__count"><b id="curNum">01</b><s>/</s><em id="allNum">29</em></span>
-        </div>
-      </div>
+      <p class="work__sub reveal">كل اللي في المعرض شغل حقيقي لمدرسين. اختار نوع الشغل اللي يهمك، ودوس على أي تصميم يفتح بحجمه الكامل.</p>
     </div>
 
-    <div class="work__viewport">
-      <div class="work__track" id="track" role="list"></div>
-    </div>
-    <div class="work__bar"><span id="workBar"></span></div>
+    <div class="filters" id="filters" role="tablist" aria-label="تصفية الشغل"></div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="work__more reveal">في شغل تاني كتير مش منشور هنا. <a href="https://wa.me/201101090427" target="_blank" rel="noopener">اطلبه على واتساب</a>.</p>
   </section>
 
-  <section class="stats" id="stats">
-    <div class="stats__inner">
-      <p class="kicker kicker--dark reveal"><i class="dot"></i>مين إحنا</p>
-      <h2 class="h2 h2--dark reveal">رشدي ستوديو بيشتغل<br>مع مدرسين بس.</h2>
-      <p class="stats__text reveal">من 2023 وإحنا بنصمم صفحات ومحتوى لمدرسين الثانوي: بوستات الحصص والحجز، أغلفة المراجعات، وبوستات التكريم. عارفين إيه اللي بيمشي مع الطلبة وأهلهم، وإيه اللي بيضيّع مجهود المدرس.</p>
-      <div class="stats__row">
-        <div class="stat reveal"><b data-count="2023" data-plain="1">2023</b><span>بدأنا مع المدرسين</span></div>
-        <div class="stat reveal"><b data-count="29">0</b><span>تصميم في المعرض</span></div>
-        <div class="stat reveal"><b class="stat__word">١٠٠٪</b><span>شغل لمدرسين</span></div>
+  <section class="about" id="about">
+    <div class="about__inner">
+      <p class="eyebrow eyebrow--onDark reveal"><i></i>مين إحنا</p>
+      <h2 class="h2 h2--light reveal">رشدي ستوديو بيشتغل<br>مع مدرسين بس.</h2>
+      <p class="about__text reveal">من ٢٠٢٣ وإحنا بنصمم صفحات ومحتوى لمدرسين الثانوي: بوستات الحصص والحجز، أغلفة المراجعات، وبوستات التكريم. عارفين إيه اللي بيمشي مع الطلبة وأهلهم، وإيه اللي بيضيّع مجهود المدرس.</p>
+      <div class="about__row">
+        <div class="about__item reveal"><b data-count="2023" data-plain="1">2023</b><span>بدأنا مع المدرسين</span></div>
+        <div class="about__item reveal"><b data-count="29">0</b><span>تصميم في المعرض</span></div>
+        <div class="about__item reveal"><b>100%</b><span>شغل لمدرسين</span></div>
       </div>
     </div>
   </section>
 
   <section class="services" id="services">
     <div class="services__head">
-      <p class="kicker kicker--light reveal"><i class="dot"></i>الخدمات</p>
-      <h2 class="h2 reveal">بنعمل إيه<span class="h2__dot">؟</span></h2>
+      <p class="eyebrow reveal"><i></i>الخدمات</p>
+      <h2 class="h2 reveal">بنعمل إيه<span>؟</span></h2>
     </div>
     <div class="services__list">
       <article class="srv reveal">
@@ -154,8 +164,8 @@
 
   <section class="how" id="how">
     <div class="how__head">
-      <p class="kicker kicker--light reveal"><i class="dot"></i>الطريقة</p>
-      <h2 class="h2 reveal">بنشتغل إزاي<span class="h2__dot">؟</span></h2>
+      <p class="eyebrow reveal"><i></i>الطريقة</p>
+      <h2 class="h2 reveal">بنشتغل إزاي<span>؟</span></h2>
     </div>
     <ol class="how__steps">
       <li class="step reveal"><span class="step__num">01</span><h3>كلّمنا على واتساب</h3><p>قول لنا مادتك وصفوفك، وإيه اللي محتاجه في صفحتك دلوقتي.</p></li>
@@ -168,12 +178,12 @@
   <section class="cta" id="contact">
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="cta__inner">
-      <p class="kicker kicker--light reveal"><i class="dot"></i>تواصل</p>
-      <h2 class="cta__title reveal">صفحتك محتاجة<br>شكل تاني<span class="cta__dot">؟</span></h2>
+      <p class="eyebrow eyebrow--onDark reveal"><i></i>تواصل</p>
+      <h2 class="cta__title reveal">صفحتك محتاجة<br>شكل تاني<span>؟</span></h2>
       <p class="cta__text reveal">ابعتلنا على واتساب وقول لنا مادتك وصفوفك. بنرد عليك وبنقولك الباقة اللي تناسبك.</p>
       <a class="btn btn--primary btn--lg" href="https://wa.me/201101090427" target="_blank" rel="noopener" data-cursor="big">
         <span>01101090427</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div class="cta__links reveal">
         <a href="mailto:roshdystudio@gmail.com">roshdystudio@gmail.com</a>
@@ -189,22 +199,25 @@
 
 <footer class="foot">
   <div class="foot__brand">
-    <img src="logo.png" alt="رشدي ستوديو">
-    <span>BEYOND THE FRAME</span>
+    <img src="logo.png" alt="رشدي ستوديو" width="34" height="34">
+    <span>رشدي ستوديو · ROSHDY STUDIO</span>
   </div>
-  <p class="foot__copy">© 2026 رشدي ستوديو</p>
+  <p class="foot__copy"><span dir="rtl">رشدي ستوديو © 2026</span> <span class="lat">BEYOND THE FRAME</span></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="التصميم" hidden>
-  <button class="lb__close" id="lbClose" aria-label="إغلاق">✕</button>
-  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="lb__bar">
+    <span class="lb__count"><b id="lbNum">01</b><s>/</s><em id="lbAll">29</em></span>
+    <button class="lb__close" id="lbClose" aria-label="إغلاق">✕</button>
+  </div>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <figure class="lb__fig">
     <img id="lbImg" src="" alt="">
     <figcaption><b id="lbTitle"></b><span id="lbKind"></span></figcaption>
   </figure>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
