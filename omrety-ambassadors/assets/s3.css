@@ -314,3 +314,35 @@ body[data-page="home"] .bar-in img{display:none}
 .cat-row .p{font-family:var(--f-head);font-weight:700;color:var(--green);font-size:15px;white-space:nowrap}
 @media(max-width:540px){.cat-row{flex-wrap:wrap;gap:8px}.cat-row .p{margin-inline-start:auto}}
 .idcard .st{white-space:nowrap;flex:none}
+
+/* ---------- store: clean pass (matches home) ---------- */
+.phead h1{font-size:clamp(23px,3.1vw,33px);font-weight:900}
+.idcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;color:var(--ink);display:grid;gap:16px}
+.idcard .av{background:rgba(0,62,48,.07);border:0;color:var(--green);font-size:20px;width:48px;height:48px}
+.idcard .nm{color:var(--green);font-size:19px}
+.idcard .rl{color:var(--muted)}
+.idcard .grid{border-top:1px solid var(--line-2)}
+.idcard .grid span{color:var(--muted)}
+.idcard .grid b{color:var(--ink)}
+.idcard .st{background:rgba(0,62,48,.06);border:1px solid rgba(0,62,48,.12);color:var(--green)}
+.idcard .st i{background:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:14px}
+.stat{padding:18px 20px;border-inline-start:1px solid var(--line-2);background:transparent;border-radius:0}
+.stat:first-child{border-inline-start:0}
+.stat span{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+.stat b{font-family:var(--f-head);font-size:20px;color:var(--green)}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(odd){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-2)}
+}
+.linkcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:14px}
+.linkcard .f{margin:0}
+.linkrow{display:flex;gap:10px;flex-wrap:wrap}
+.linkrow input{flex:1;min-width:200px;direction:ltr;text-align:left}
+.linkmore{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none}
+.linkmore:hover{text-decoration:underline}
+.card.muted{color:var(--muted);font-size:15px}
+.storenote{margin-top:28px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.9}
+.storenote a{color:var(--green);font-weight:700;text-decoration:none}
+.cat{margin-top:14px}
