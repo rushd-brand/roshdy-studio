@@ -178,12 +178,14 @@
     var st = OM.load();
     if (!st) { window.location.href = 'index.html#signup'; return; }
     document.getElementById('idName').textContent = st.name;
+    var idn2 = document.getElementById('idName2'); if (idn2) idn2.textContent = st.name;
+    var ida2 = document.getElementById('idAvatar');
     document.getElementById('idSup').textContent = st.sup;
     document.getElementById('idCode').textContent = st.code;
     document.getElementById('idSince').textContent = arDate(st.since) + ' ' + (st.since || '').slice(0, 4);
     document.getElementById('idAvatar').textContent = st.name.trim().charAt(0);
     var link = 'shop.html?p=' + st.code;
-    var lk = document.getElementById('dashLink'); if (lk) { lk.textContent = link; lk.setAttribute('href', link); }
+    var lk = document.getElementById('dashLink'); if (lk) { lk.textContent = 'omrety.com/m/' + st.code; lk.setAttribute('href', link); }
 
     var t = OM.totals(st);
     document.getElementById('tAvail').textContent = fmt(t.available) + ' ج';
