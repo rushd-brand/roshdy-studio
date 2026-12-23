@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متجري | اشتغل مع عُمرتي</title>
+<meta name="description" content="اختر برامج العمرة التي تظهر في متجرك، وانسخ لينك متجرك وشاركه.">
+<meta name="theme-color" content="#003E30">
+<link rel="icon" href="assets/logo-dark.png">
+<link rel="preload" href="assets/Tajarib-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/LamaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app2.css">
+<script>document.documentElement.className='js';</script>
+</head>
+<body data-page="store">
+<div class="topbar">
+  <div class="demo-strip"><span class="dot"></span> <span class="ds-long">نسخة تصورية للعرض <b>الأرقام والشاشات أمثلة</b> وليست أسعارًا أو التزامات رسمية</span><span class="ds-short">نسخة تصورية · <b>الأرقام أمثلة</b></span></div>
+  <nav class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="index.html"><img src="assets/logo-word.png" alt="عُمرتي"><span class="tag">حساب الشغل</span></a>
+      <div class="nav-links">
+        <a href="index.html" data-k="home">الرئيسية</a>
+        <a href="how.html" data-k="how">كيف تشتغل</a>
+        <a href="store.html" data-k="store">متجري</a>
+        <a href="dashboard.html" data-k="dash">لوحة الأرباح</a>
+        <a href="faq.html" data-k="faq">الأسئلة</a>
+        <a href="terms.html" data-k="terms">الشروط</a>
+        <a href="guide.html" data-k="guide">الدليل</a>
+        <a href="about.html" data-k="about">مين إحنا</a>
+      </div>
+      <span id="acctSlot"></span>
+    </div>
+  </nav>
+</div>
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> متجري</span>
+    <h1 id="storeName">متجرك للعمرة</h1>
+    <p>اختار البرامج التي تظهر في متجرك. كل برنامج يظهر للعميل باسم شركته ورقم ترخيصها وتاريخ تأكيد السعر، وبهوية عُمرتي.</p>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center">
+      <span class="acct-pill" style="background:rgba(255,253,248,.1);border-color:rgba(255,253,248,.2);color:var(--cream)"><i></i>كود الشريك <b id="storeCode">—</b></span>
+      <a class="btn btn-primary" id="storeLink" href="shop.html?p=OM4417" target="_blank" rel="noopener">معاينة متجري</a>
+    </div>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="two" style="align-items:start;gap:34px">
+      <div class="rv">
+        <div class="sec-head" style="margin-bottom:26px">
+          <span class="sec-kicker"><i></i> كتالوج البرامج</span>
+          <h2 style="font-size:clamp(22px,3vw,32px)">اختار اللي يدخل متجرك</h2>
+          <p>في متجرك الآن <b id="pcount">0</b> برنامج. أي برنامج تشيله يختفي من لينك متجرك فورًا.</p>
+        </div>
+        <div class="pgrid" id="cat"></div>
+      </div>
+
+      <aside class="rv" style="position:sticky;top:110px">
+        <div class="idc" style="margin-bottom:16px">
+          <div class="idc-top"><img src="assets/omrety-logo-light.png" alt="عُمرتي"><span class="idc-chip">معتمد</span></div>
+          <div class="idc-name"><span class="idc-av" id="idAvatar2">م</span><b id="idName2">—</b></div>
+          <div class="idc-role">مشرف سياحي معتمد من عُمرتي</div>
+          <div class="idc-grid">
+            <div><span>رقم الاعتماد</span><b id="idSup2">—</b></div>
+            <div><span>كود الشريك</span><b id="idCode2">—</b></div>
+          </div>
+        </div>
+        <div class="calc" style="padding:20px">
+          <h3 style="font-size:17px">لينك متجرك</h3>
+          <p class="sub">ده اللينك اللي تشاركه. بيفتح متجرك باسمك وبرامجك.</p>
+          <div class="shop-slug" style="width:100%;justify-content:space-between">
+            <code id="storeLink2">shop.html?p=OM4417</code>
+            <button class="chip-btn" data-copy="shop.html?p=OM4417" id="copyStore">نسخ</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin:14px 0 0">في النسخة الحقيقية يظهر اللينك على دومين عُمرتي: <b>omrety.com/m/كودك</b>.</p>
+        </div>
+      </aside>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:26px">بيانات البرامج والأسعار منشورة على منصة عُمرتي (omrety.com) — آخر تحديث 23 ديسمبر 2026. الأرقام أمثلة للعرض في النسخة التصورية.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/omrety-logo-light.png" alt="عُمرتي">
+        <p>عُمرتي: منصة عمرة تجمع برامج شركات مرخّصة، وتمكّن المشرف السياحي المعتمد من فتح متجره والكسب من خلالها.</p>
+        <p style="font-size:12.5px;color:rgba(255,253,248,.5);margin-top:10px">الدعم: 01029006500<br>السبت–الخميس 10 ص – 10 م · الجمعة 2 م – 10 م</p>
+      </div>
+      <div>
+        <h4>البرنامج</h4>
+        <a href="how.html">كيف تشتغل</a>
+        <a href="store.html">متجري</a>
+        <a href="dashboard.html">لوحة الأرباح</a>
+        <a href="guide.html">دليل الاستخدام</a>
+      </div>
+      <div>
+        <h4>المعلومات</h4>
+        <a href="faq.html">الأسئلة الشائعة</a>
+        <a href="terms.html">الشروط والسياسات</a>
+        <a href="about.html">مين إحنا</a>
+        <a href="assets/guide.pdf" download>تحميل الدليل PDF</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <a href="tel:01029006500">01029006500</a>
+        <a href="https://omrety.com" target="_blank" rel="noopener">omrety.com</a>
+      </div>
+    </div>
+    <div class="foot-note"><span>نسخة تصورية للعرض — الأرقام والشاشات أمثلة، وليست عرضًا رسميًا أو التزامًا تعاقديًا.</span><span>© <span id="yr">2026</span> عُمرتي</span></div>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
