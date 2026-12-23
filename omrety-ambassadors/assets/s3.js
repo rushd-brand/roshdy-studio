@@ -233,7 +233,7 @@
 
       if (step === 3) {
         html += '<section class="step"><div class="step-h"><b>3</b><div><h2>شارك متجرك واكسب</h2>' +
-          '<div class="hint">كل حجز يجي من متجرك بيجيبلك ٥٠٠ ج بعد سفر المعتمر.</div></div></div>';
+          '<div class="hint">كل حجز يجي من متجرك بيجيبلك 500 ج بعد سفر المعتمر.</div></div></div>';
         if (!p) {
           html += '<div class="card" style="color:var(--muted);font-size:15px">لسه محتاج تسجّل الأول عشان يبقى عندك متجر.</div>';
         } else {
@@ -390,7 +390,7 @@
       }).join('') + '</div>' : '<div class="card" style="color:var(--muted);font-size:15px">مفيش إحالات لسه. بدّل لواجهة المشتري واحجز من متجرك وهتلاقي الحجز هنا.</div>';
 
       h += '<div class="card" style="margin-top:22px;font-size:13.5px;color:var(--muted)">' +
-        'المكافأة ٥٠٠ ج على كل معتمر بعد رجوعه · أقل سحب ٥٠٠ ج · الدعم 01029006500</div>';
+        'المكافأة 500 ج على كل معتمر بعد رجوعه · أقل سحب 500 ج · الدعم 01029006500</div>';
 
       root.innerHTML = h;
       var cp = document.getElementById('sCopy');
