@@ -179,6 +179,7 @@
     if (!st) { window.location.href = 'index.html#signup'; return; }
     document.getElementById('idName').textContent = st.name;
     var idn2 = document.getElementById('idName2'); if (idn2) idn2.textContent = st.name;
+    var idc2 = document.getElementById('idCode2'); if (idc2) idc2.textContent = st.code;
     var ida2 = document.getElementById('idAvatar');
     document.getElementById('idSup').textContent = st.sup;
     document.getElementById('idCode').textContent = st.code;
