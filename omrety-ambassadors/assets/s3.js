@@ -317,15 +317,15 @@
     function inStore() { var a = ids(); return progs().filter(function (x) { return a.indexOf(x.id) > -1; }); }
     function rest() { var a = ids(); return progs().filter(function (x) { return a.indexOf(x.id) < 0; }); }
 
-    function hero(role) {
-      return '<div class="store-hero c-' + (st.color || 'green') + '">' +
-        '<span class="badge"><i></i> ' + (role === 'partner' ? 'واجهة الشريك — اللي بتشوفه أنت' : 'مشرف سياحي معتمد من عُمرتي') + '</span>' +
+    function head(role) {
+      return '<div class="phead">' +
+        '<div class="kick">' + (role === 'partner' ? 'واجهة الشريك' : 'مشرف سياحي معتمد من عُمرتي') + '</div>' +
         '<h1>' + esc(st.name) + '</h1>' +
-        (st.desc ? '<p>' + esc(st.desc) + '</p>' : '') +
+        (st.desc ? '<p class="lead">' + esc(st.desc) + '</p>' : '') +
         '</div>';
     }
     function idcard() {
-      return '<div class="idcard" style="margin-top:18px">' +
+      return '<div class="idcard">' +
         '<div class="top"><div class="av">' + esc(first(p.name).charAt(0)) + '</div>' +
         '<div><div class="nm">' + esc(p.name) + '</div><div class="rl">مشرف سياحي معتمد من عُمرتي</div></div>' +
         '<span class="st" style="margin-inline-start:auto"><i></i> معتمد · سارٍ</span></div>' +
@@ -338,8 +338,8 @@
       return '<div class="prog" style="cursor:default">' +
         '<div class="co">' + esc(x.company) + '<span class="lic">ترخيص ' + x.license + '</span><span class="vf">موثّق</span></div>' +
         '<h3>' + esc(x.title) + '</h3>' +
-        '<div class="meta"><span>' + x.makkah + ' ليلة بمكة</span><span>' + x.madinah + ' ليالٍ بالمدينة</span><span>بُعد الفندق ' + x.distance + '</span><span>' + x.start + '</span></div>' +
-        '<div class="foot"><div class="price">' + fmt(x.price) + ' ج<small>للفرد · ' + x.room + ' · سعر مؤكّد ' + x.confirmed + '</small></div>' + action + '</div>' +
+        '<div class="meta"><span>' + x.makkah + ' ليلة بمكة</span><span>' + x.madinah + ' ليالٍ بالمدينة</span><span>' + x.distance + ' من الحرم</span></div>' +
+        '<div class="foot"><div class="price">' + fmt(x.price) + ' ج<small>للفرد · ' + x.room + '</small></div>' + action + '</div>' +
         '</div>';
     }
 
@@ -347,7 +347,7 @@
       var e = OM.earnings(p);
       var refs = (p.referrals || []);
       var url = 'https://rushd-brand.github.io/roshdy-studio/omrety-ambassadors/' + OM.storeUrl(p, 'buyer');
-      var h = hero('partner') + idcard();
+      var h = head('partner') + '<div style="height:24px"></div>' + idcard();
 
       h += '<div class="stats">' +
         '<div class="stat"><span>مسافرين</span><b>' + e.travelers + '</b></div>' +
@@ -356,61 +356,61 @@
         '<div class="stat"><span>الإجمالي</span><b>' + fmt(e.total) + ' ج</b></div>' +
         '</div>';
 
-      h += '<div class="card" style="margin-top:14px">' +
-        '<div class="f" style="margin-bottom:0"><label>لينك متجرك للعملاء</label>' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="sLink" value="' + esc(url) + '" readonly style="direction:ltr;text-align:left;flex:1;min-width:200px">' +
-        '<button class="btn btn-line" id="sCopy" type="button">انسخ</button>' +
-        '<a class="btn btn-line" href="settings.html">تعديل المتجر</a></div></div>' +
+      h += '<div class="linkcard">' +
+        '<div class="f"><label>لينك متجرك للعملاء</label>' +
+        '<div class="linkrow"><input id="sLink" value="' + esc(url) + '" readonly>' +
+        '<button class="btn btn-line" id="sCopy" type="button">انسخ</button></div></div>' +
+        '<a class="linkmore" href="settings.html">تعديل المتجر</a>' +
         '</div>';
 
-      h += '<div class="sec-h"><h2>برامجي</h2><span>' + inStore().length + ' برنامج ظاهر للعملاء</span></div>';
+      h += '<div class="sec-h"><h2>برامجي</h2><span>' + inStore().length + ' برنامج</span></div>';
       h += inStore().length ? '<div class="plist">' + inStore().map(function (x) {
         return progCard(x, '<button class="btn btn-line btn-sm" data-rm="' + x.id + '">شيل</button>');
-      }).join('') + '</div>' : '<div class="card" style="color:var(--muted);font-size:15px">مفيش برامج في متجرك. ضيف من كتالوج عُمرتي تحت.</div>';
+      }).join('') + '</div>' : '<div class="card muted">مفيش برامج في متجرك. ضيف من كتالوج عُمرتي.</div>';
 
-      var r = rest();
-      if (r.length) {
-        h += '<div class="sec-h"><h2>كتالوج عُمرتي</h2><span>' + r.length + ' برنامج متاح للإضافة</span></div>';
-        h += '<div class="cat">' + r.map(function (x) {
-          return '<div class="cat-row"><div class="t"><b>' + esc(x.title) + '</b>' +
-            '<span>' + esc(x.company) + ' · ترخيص ' + x.license + ' · ' + x.distance + ' من الحرم</span></div>' +
-            '<b class="p">' + fmt(x.price) + ' ج</b>' +
-            '<button class="btn btn-primary btn-sm" data-add="' + x.id + '">ضيف</button></div>';
-        }).join('') + '</div>';
+      if (rest().length) {
+        h += '<div class="act"><button class="btn btn-line" id="addToggle">ضيف برنامج</button></div>' +
+          '<div class="cat hide" id="catBox">' + rest().map(function (x) {
+            return '<div class="cat-row"><div class="t"><b>' + esc(x.title) + '</b>' +
+              '<span>' + esc(x.company) + ' · ترخيص ' + x.license + '</span></div>' +
+              '<b class="p">' + fmt(x.price) + ' ج</b>' +
+              '<button class="btn btn-primary btn-sm" data-add="' + x.id + '">ضيف</button></div>';
+          }).join('') + '</div>';
       }
 
       h += '<div class="sec-h"><h2>الإحالات</h2><span>' + refs.length + ' حجز</span></div>';
       h += refs.length ? '<div class="refs">' + refs.map(function (r2) {
         var pr = prog(r2.program);
-        var m = STATUS[r2.status] || STATUS.booked;
         return '<div class="ref-row"><div class="who"><b>' + esc(r2.name) + '</b>' +
           '<span>' + (pr ? esc(pr.title) : '—') + ' · ' + arDate(r2.date) + (r2.ref ? ' · ' + r2.ref : '') + '</span></div>' +
           statusPill(r2.status) +
           '<b class="amt">' + (r2.status === 'canceled' ? '—' : fmt(REWARD) + ' ج') + '</b></div>';
-      }).join('') + '</div>' : '<div class="card" style="color:var(--muted);font-size:15px">مفيش إحالات لسه. بدّل لواجهة المشتري واحجز من متجرك وهتلاقي الحجز هنا.</div>';
-
-      h += '<div class="card" style="margin-top:22px;font-size:13.5px;color:var(--muted)">' +
-        'المكافأة 500 ج على كل معتمر بعد رجوعه · أقل سحب 500 ج · الدعم 01029006500</div>';
+      }).join('') + '</div>' : '<div class="card muted">مفيش إحالات لسه. بدّل لواجهة المشتري واحجز من متجرك وهتلاقي الحجز هنا.</div>';
 
       root.innerHTML = h;
+
       var cp = document.getElementById('sCopy');
       if (cp) cp.addEventListener('click', function () {
         var i = document.getElementById('sLink'); i.select();
         try { document.execCommand('copy'); OM.toast('اتنسخ اللينك'); } catch (err) { OM.toast('انسخ اللينك من الخانة'); }
       });
+      var tg = document.getElementById('addToggle');
+      if (tg) tg.addEventListener('click', function () {
+        var box = document.getElementById('catBox');
+        var open = box.classList.toggle('hide') === false;
+        tg.textContent = open ? 'إغلاق' : 'ضيف برنامج';
+      });
     }
 
     function renderBuyer() {
       var list = inStore();
-      var h = hero('buyer') + idcard();
-      h += '<div class="sec-h"><h2>البرامج المتاحة</h2><span>' + list.length + ' برامج</span></div>';
+      var h = head('buyer') + '<div style="height:24px"></div>' + idcard();
+      h += '<div class="sec-h"><h2>البرامج</h2><span>' + list.length + ' برنامج</span></div>';
       h += list.length ? '<div class="plist">' + list.map(function (x) {
         return progCard(x, '<a class="btn btn-primary btn-sm" href="book.html?p=' + p.code + '&prog=' + x.id + '&as=buyer">احجز</a>');
-      }).join('') + '</div>' : '<div class="card" style="color:var(--muted);font-size:15px">مفيش برامج معروضة حاليًا.</div>';
-      h += '<div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
-        '<div style="font-size:14px;color:var(--muted)">رسوم الحجز 1,000 ج تُخصم من إجمالي الرحلة · الدعم 01029006500</div>' +
-        '<a class="btn btn-line" href="' + OM.verifyUrl(p) + '">تحقق من المشرف</a>' +
-        '</div>';
+      }).join('') + '</div>' : '<div class="card muted">مفيش برامج معروضة حاليًا.</div>';
+      h += '<p class="storenote">رسوم الحجز 1,000 ج تُخصم من إجمالي الرحلة · الدعم 01029006500 · ' +
+        '<a href="' + OM.verifyUrl(p) + '">تحقق من المشرف</a></p>';
       root.innerHTML = h;
     }
 
