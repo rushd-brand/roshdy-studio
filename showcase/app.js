@@ -42,7 +42,7 @@
   /* ---------- build the gallery ---------- */
   var track = document.getElementById("track");
   var frag = document.createDocumentFragment();
-  WORKS.forEach(function (w, i) {
+  if (!track.children.length) WORKS.forEach(function (w, i) {
     var src = srcOf(w, i);
     var el = document.createElement("button");
     el.className = "card" + (w.wide ? " card--wide" : "");
@@ -62,20 +62,13 @@
     frag.appendChild(el);
   });
   track.appendChild(frag);
+  /* الكروت متكتوبة في الـHTML من الأول؛ الجافاسكريبت بس بيوصل فتح اللايت بوكس */
+  Array.prototype.forEach.call(track.children, function (el, i) {
+    el.addEventListener("click", function () { openLb(i); });
+  });
   document.getElementById("allNum").textContent = pad(WORKS.length);
 
-  /* ---------- loader ---------- */
-  setTimeout(function () {
-    if (!document.body.classList.contains("loaded")) document.body.classList.add("loaded");
-  }, 2600);
-  window.addEventListener("load", function () {
-    setTimeout(function () {
-      var l = document.getElementById("loader");
-      l.classList.add("done");
-      document.body.classList.add("loaded");
-      setTimeout(function () { l.remove(); }, 800);
-    }, reduce ? 0 : 420);
-  });
+  /* اللودر اتشال خلاص: الصفحة بتفتح على طول ومفيش حاجة مستنية تحميل الصور */
 
   /* ---------- nav + progress ---------- */
   var nav = document.getElementById("nav");
@@ -126,6 +119,10 @@
   } else {
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
+  /* شبكة أمان: أي حاجة لسه مخفية بعد 2.5 ثانية تظهر غصب عنها */
+  setTimeout(function () {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }, 2500);
 
   /* ---------- count up ---------- */
   var counters = document.querySelectorAll("[data-count]");
@@ -151,6 +148,11 @@
   } else {
     counters.forEach(runCount);
   }
+  setTimeout(function () {
+    counters.forEach(function (el) {
+      if (el.textContent === "0") runCount(el);
+    });
+  }, 3000);
 
   /* ---------- gallery: arrows, counter, progress, drag ---------- */
   var viewport = document.querySelector(".work__viewport");

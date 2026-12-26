@@ -2,25 +2,22 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رشدي ستوديو | بورتفوليو</title>
 <meta name="description" content="رشدي ستوديو: تصميمات وهويات ومحتوى سوشيال ميديا لمدرسين الثانوي. من 2023.">
-<meta name="theme-color" content="#050B24">
+<meta name="theme-color" content="#29100b">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="logo.png">
 <link rel="preload" href="fonts/tajarib-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/lama-sb.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
-
-<div class="loader" id="loader" aria-hidden="true">
-  <img src="logo.png" alt="" class="loader__mark">
-  <span class="loader__bar"><i></i></span>
-</div>
 
 <header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="رشدي ستوديو">
@@ -109,7 +106,124 @@
     </div>
 
     <div class="work__viewport">
-      <div class="work__track" id="track" role="list"></div>
+      <div class="work__track" id="track" role="list">
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: خلّي بالك من الوقت">
+        <span class="card__img"><img src="works/p01.webp" alt="خلّي بالك من الوقت" width="880" height="1100" loading="eager" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">خلّي بالك من الوقت</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: قيّم الأسبوع">
+        <span class="card__img"><img src="works/p02.webp" alt="قيّم الأسبوع" width="880" height="1100" loading="eager" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">قيّم الأسبوع</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: الساعة رجعت">
+        <span class="card__img"><img src="works/p03.webp" alt="الساعة رجعت" width="880" height="1100" loading="eager" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">الساعة رجعت</span><span class="card__kind">غلاف</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: جاهز لمراجعة الإنجليزي؟">
+        <span class="card__img"><img src="works/p04.webp" alt="جاهز لمراجعة الإنجليزي؟" width="880" height="1100" loading="eager" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">جاهز لمراجعة الإنجليزي؟</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: تحدي الناجح">
+        <span class="card__img"><img src="works/p05.webp" alt="تحدي الناجح" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">تحدي الناجح</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: حجز الكيمياء">
+        <span class="card__img"><img src="works/p06.webp" alt="حجز الكيمياء" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">حجز الكيمياء</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: المراجعة النهائية">
+        <span class="card__img"><img src="works/p07.webp" alt="المراجعة النهائية" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">المراجعة النهائية</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: حجز الفيزياء">
+        <span class="card__img"><img src="works/p08.webp" alt="حجز الفيزياء" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">حجز الفيزياء</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: لوحة الطالب المتفوق">
+        <span class="card__img"><img src="works/p09.webp" alt="لوحة الطالب المتفوق" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">لوحة الطالب المتفوق</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: تكريم الأوائل">
+        <span class="card__img"><img src="works/p10.webp" alt="تكريم الأوائل" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">تكريم الأوائل</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: حجز الكيمياء، نسخة تانية">
+        <span class="card__img"><img src="works/p11.webp" alt="حجز الكيمياء، نسخة تانية" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">حجز الكيمياء، نسخة تانية</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: بورتريه مع أينشتاين">
+        <span class="card__img"><img src="works/p12.webp" alt="بورتريه مع أينشتاين" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">بورتريه مع أينشتاين</span><span class="card__kind">مربع</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: مستر محمود الخواجة">
+        <span class="card__img"><img src="works/p13.webp" alt="مستر محمود الخواجة" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">مستر محمود الخواجة</span><span class="card__kind">مربع</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: المراجعة النهائية، غلاف عريض">
+        <span class="card__img"><img src="works/p14.webp" alt="المراجعة النهائية، غلاف عريض" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">المراجعة النهائية، غلاف عريض</span><span class="card__kind">غلاف</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: بورتريه، خلفية منقوشة">
+        <span class="card__img"><img src="works/p15.webp" alt="بورتريه، خلفية منقوشة" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">بورتريه، خلفية منقوشة</span><span class="card__kind">غلاف</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: عملتو إيه">
+        <span class="card__img"><img src="works/p16.webp" alt="عملتو إيه" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">عملتو إيه</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: بداية فصل التكاثر">
+        <span class="card__img"><img src="works/p17.webp" alt="بداية فصل التكاثر" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">بداية فصل التكاثر</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: معسكر الدعامة والحركة">
+        <span class="card__img"><img src="works/p18.webp" alt="معسكر الدعامة والحركة" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">معسكر الدعامة والحركة</span><span class="card__kind">مربع</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: التكاثر في النباتات الزهرية">
+        <span class="card__img"><img src="works/p19.webp" alt="التكاثر في النباتات الزهرية" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">التكاثر في النباتات الزهرية</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: ركز على نفسك">
+        <span class="card__img"><img src="works/p20.webp" alt="ركز على نفسك" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">ركز على نفسك</span><span class="card__kind">مربع</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: كفاية سكرول">
+        <span class="card__img"><img src="works/p21.webp" alt="كفاية سكرول" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">كفاية سكرول</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: هندسة — ٣ ثانوي">
+        <span class="card__img"><img src="works/p22.webp" alt="هندسة — ٣ ثانوي" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">هندسة — ٣ ثانوي</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: اللغة العربية — كتب التراث">
+        <span class="card__img"><img src="works/p23.webp" alt="اللغة العربية — كتب التراث" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">اللغة العربية — كتب التراث</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: المراجعة النهائية — ٣ إعدادي">
+        <span class="card__img"><img src="works/p24.webp" alt="المراجعة النهائية — ٣ إعدادي" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">المراجعة النهائية — ٣ إعدادي</span><span class="card__kind">بوست</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: المراجعة النهائية — الملف الثالث">
+        <span class="card__img"><img src="works/p25.webp" alt="المراجعة النهائية — الملف الثالث" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">المراجعة النهائية — الملف الثالث</span><span class="card__kind">غلاف</span></span>
+      </button>
+      <button class="card card--wide" type="button" role="listitem" aria-label="افتح تصميم: المراجعة النهائية — العناصر الانتقالية">
+        <span class="card__img"><img src="works/p26.webp" alt="المراجعة النهائية — العناصر الانتقالية" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">المراجعة النهائية — العناصر الانتقالية</span><span class="card__kind">غلاف عريض</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: ليه الوضع يخرج عن السيطرة">
+        <span class="card__img"><img src="works/p27.jpg" alt="ليه الوضع يخرج عن السيطرة" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">ليه الوضع يخرج عن السيطرة</span><span class="card__kind">بوستر</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: بالفخر، دفعة 2027">
+        <span class="card__img"><img src="works/p28.webp" alt="بالفخر، دفعة 2027" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">بالفخر، دفعة 2027</span><span class="card__kind">بوستر</span></span>
+      </button>
+      <button class="card" type="button" role="listitem" aria-label="افتح تصميم: بداية الترم التالت">
+        <span class="card__img"><img src="works/p29.webp" alt="بداية الترم التالت" width="880" height="1100" loading="lazy" decoding="async"><span class="card__veil"><span>افتح التصميم</span></span></span>
+        <span class="card__meta"><span class="card__title">بداية الترم التالت</span><span class="card__kind">بوستر</span></span>
+      </button>
+    </div>
     </div>
     <div class="work__bar"><span id="workBar"></span></div>
   </section>
@@ -169,7 +283,7 @@
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="cta__inner">
       <p class="kicker kicker--light reveal"><i class="dot"></i>تواصل</p>
-      <h2 class="cta__title reveal">صفحتك محتاجة<br>شكل تاني<span class="cta__dot">؟</span></h2>
+      <h2 class="cta__title reveal">صفحتك محتاجة<br><span class="nowrap">شكل تاني<span class="cta__dot">؟</span></span></h2>
       <p class="cta__text reveal">ابعتلنا على واتساب وقول لنا مادتك وصفوفك. بنرد عليك وبنقولك الباقة اللي تناسبك.</p>
       <a class="btn btn--primary btn--lg" href="https://wa.me/201101090427" target="_blank" rel="noopener" data-cursor="big">
         <span>01101090427</span>
@@ -200,11 +314,11 @@
   <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="lb__nav lb__nav--next" id="lbNext" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   <figure class="lb__fig">
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" alt="">
     <figcaption><b id="lbTitle"></b><span id="lbKind"></span></figcaption>
   </figure>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
